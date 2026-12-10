@@ -609,6 +609,162 @@ html.big .tst.th{font-size:16px}
 .wdl li.no .wb small,.wdl li.no .wb p{color:#8a806c}
 html.big .wb p,html.big .dfm small{font-size:16px}
 @media (prefers-reduced-motion:reduce){.tst.bump{animation:none}#stage.shk-s{animation:none}}
+/* ---------- 第五批（design-b5.md §2）：名字被抹去與歸還、說不出口的話、知己、太史公曰 ---------- */
+/* 竹簡：兩側較深的竹黃、細細的竹纖維；墨色 */
+:root{--bamboo:repeating-linear-gradient(90deg,rgba(92,62,26,.07) 0 1px,transparent 1px 4px,rgba(255,245,215,.06) 4px 5px,transparent 5px 9px),linear-gradient(90deg,#a2804b,#d3b882 15%,#e6d2a0 50%,#d6bb85 85%,#9d7b47);--slip-ink:#1d140b}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* 名牌：@alias 改名時（例如「？？？」）硃紅褪成灰墨，像名字被抹掉了；紀錄裡的名字也一樣 */
+#nm.anon{background:#4a4339;color:#e2d7bd;letter-spacing:.3em;box-shadow:0 2px 0 rgba(0,0,0,.4),inset 0 0 0 1px rgba(236,220,182,.16)}
+.log b.anon{color:#958a74;letter-spacing:.28em}
+.log .lg-mu{letter-spacing:.12em}
+.log s.lg-try{margin-left:.9em;color:#7a6f5c;font-size:.9em;text-decoration-color:rgba(224,87,74,.55)}
+/* 說不出口（@mute）：選項的話一個字一個字碎開、飄落，留下「……」 */
+#tx .mut{display:inline-grid;vertical-align:top}
+#tx .mut>*{grid-area:1/1}
+#tx .mu i{display:inline-block;font-style:normal}
+#tx .mut .mu-end{opacity:0}
+#tx .mut.go .mu i{animation:muFall .62s cubic-bezier(.55,0,.85,.4) var(--d,0ms) both}
+#tx .mut.go .mu-end{animation:muIn .3s ease-out .5s both}
+#tx .mu-end{letter-spacing:.12em;color:#d6caae}
+@keyframes muFall{0%{opacity:1;transform:none;filter:none}30%{opacity:.85;color:#a39780}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,16px)) rotate(var(--r,0deg)) scale(.72);filter:blur(2.5px);color:#6f6553}}
+@keyframes muIn{from{opacity:0}to{opacity:1}}
+/* 名字歸還（@reveal）：蓋在對話框與狀態列之上、章節卡之下；整片都可以點。
+   竹簡上先是墨跡暈開的「？？？」，褪成淡淡的影子，真名再一筆一筆由上往下寫上去；寫完停住，下面閃著 ▼ 等玩家點一下 */
+#reveal{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:16px;cursor:pointer}
+#reveal .rv-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,rgba(10,8,6,.5),rgba(10,8,6,.86) 72%);animation:rvVeil .35s ease-out both}
+#reveal .rv-slip{--fs:calc(min(14vh,24vw,140px) * var(--k,1));position:relative;display:grid;place-items:center;margin-bottom:6vh;padding:.62em .3em;width:calc(var(--fs) * 1.5);font-size:var(--fs);border-radius:6px;background:var(--bamboo);
+  box-shadow:0 22px 60px rgba(0,0,0,.7),inset 0 0 0 1px rgba(60,40,15,.35),inset 0 2px 0 rgba(255,245,215,.35);animation:rvSlip .4s ease-out both}
+#reveal .rv-slip::before,#reveal .rv-slip::after{content:"";position:absolute;left:-16%;right:-16%;height:5px;border-radius:3px;background:linear-gradient(#5d4023,#2d1e10);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+#reveal .rv-slip::before{top:.28em}
+#reveal .rv-slip::after{bottom:.28em}
+#reveal .rv-old,#reveal .rv-new{grid-area:1/1;display:flex;flex-direction:column;align-items:center;line-height:1.12;color:var(--slip-ink)}
+#reveal .rv-old{color:#2a1d10}
+#reveal .rv-old span,#reveal .rv-new span{display:block}
+#reveal .rv-new span{text-shadow:0 0 .025em rgba(29,20,11,.7)}
+#reveal.rv-run .rv-old span{animation:rvInk .5s ease-out calc(120ms + var(--i,0) * 70ms) both,rvWash .45s ease-in .72s forwards}
+#reveal.rv-run .rv-new span{animation:rvBrush .46s cubic-bezier(.45,.05,.25,1) calc(var(--t0,780ms) + var(--i,0) * 400ms) both}
+#reveal.rv-out{animation:rvOut .32s ease-in forwards}
+/* 還在寫的時候點一下：名字立刻寫完（rv-now）；停住等玩家時下面閃 ▼（rv-hold） */
+#reveal.rv-now .rv-old{opacity:0;transition:opacity .2s}
+#reveal.rv-now .rv-new span{animation:none;clip-path:none;filter:none;opacity:1}
+#reveal.rv-hold::after{content:"▼";position:absolute;left:50%;bottom:max(14px,7vh);transform:translateX(-50%);color:#e2d3b0;font-size:18px;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none;animation:rvHint 1.2s ease-in-out infinite}
+@keyframes rvHint{50%{opacity:.3}}
+@keyframes rvVeil{from{opacity:0}}
+@keyframes rvSlip{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes rvInk{from{opacity:0;filter:blur(8px);transform:scale(1.2)}to{opacity:.9;filter:blur(0);transform:none}}
+@keyframes rvWash{to{opacity:.12;filter:blur(2.5px);transform:scale(1.05)}}
+@keyframes rvBrush{0%{clip-path:inset(0 0 100% 0);filter:blur(1.4px);opacity:.7}70%{filter:blur(.3px);opacity:1}100%{clip-path:inset(0 0 0 0);filter:none;opacity:1}}
+@keyframes rvOut{to{opacity:0}}
+/* 減少動態與快進：0.25 秒的交叉淡入 */
+#reveal.rv-red .rv-veil,#reveal.rv-fast .rv-veil,#reveal.rv-red .rv-slip,#reveal.rv-fast .rv-slip{animation:none}
+#reveal.rv-red .rv-old span,#reveal.rv-fast .rv-old span{animation:rvFadeOld .25s linear .04s both}
+#reveal.rv-red .rv-new span,#reveal.rv-fast .rv-new span{animation:rvFadeNew .25s linear .04s both}
+#reveal.rv-red.rv-out,#reveal.rv-fast.rv-out{animation:rvOut .12s linear forwards}
+@keyframes rvFadeOld{from{opacity:.9}to{opacity:.12}}
+@keyframes rvFadeNew{from{opacity:0}to{opacity:1}}
+/* 知己（@zhiji）：漆黑的卡片，左邊一片竹簡，寫下的名字直書在上面；內容比畫面高時（螢幕鍵盤）可以捲動 */
+#zhiji{z-index:25;display:flex;overflow-y:auto;background:rgba(9,7,5,.84)}
+.zj{margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;width:min(560px,100%);padding:26px 28px 22px;background:#17120e;border:1px solid rgba(201,164,92,.6);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:fin .5s ease}
+.zj:focus{outline:none}
+.zj-slip{position:relative;width:76px;min-height:250px;display:grid;place-items:center;padding:34px 0;border-radius:6px;background:var(--bamboo);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 0 0 1px rgba(60,40,15,.35),inset 0 2px 0 rgba(255,245,215,.3);overflow:hidden}
+.zj-slip::before,.zj-slip::after{content:"";position:absolute;left:0;right:0;height:4px;background:linear-gradient(#5d4023,#2d1e10)}
+.zj-slip::before{top:14px}
+.zj-slip::after{bottom:14px}
+.zj-pv{writing-mode:vertical-rl;line-height:1;letter-spacing:.04em;white-space:nowrap;color:var(--slip-ink);text-shadow:0 0 .03em rgba(29,20,11,.6)}
+.zj-main{display:grid;gap:12px;align-content:center}
+.zj-q{margin:0;font-size:clamp(23px,3vw,30px);font-weight:400;line-height:1.35;letter-spacing:.12em;color:var(--paper)}
+#zj-in{width:100%;min-height:52px;padding:6px 14px;font-size:23px;color:var(--paper);background:#0f0c09;border:1px solid rgba(201,164,92,.6);border-radius:4px;-webkit-user-select:text;user-select:text}
+#zj-in::placeholder{color:#6f6553;opacity:1}
+#zj-in:focus{border-color:var(--gold)}
+.zj-cnt{margin-top:-6px;font-size:12px;letter-spacing:.08em;text-align:right;color:#8f826a}
+.zj .row{display:flex;flex-wrap:wrap;gap:10px}
+.zj .row .btn{flex:1 1 auto;min-width:6em}
+.zj-note{margin:0;font-size:13px;line-height:1.6;color:#8f826a}
+@media (max-width:440px){
+  .zj{gap:14px;padding:20px 16px 16px}
+  .zj-slip{width:58px;min-height:210px;padding:28px 0}
+  .zj-q{font-size:22px;letter-spacing:.08em}
+  #zj-in{font-size:21px}
+}
+/* 矮的畫面（橫拿的手機、叫出螢幕鍵盤之後）：卡片收緊，按鈕一定看得到 */
+@media (max-height:520px){
+  .zj{gap:14px;padding:14px 18px}
+  .zj-slip{min-height:0;padding:22px 0}
+  .zj-main{gap:8px}
+  .zj-q{font-size:20px}
+  #zj-in{min-height:44px;font-size:20px}
+  .zj-cnt{margin-top:-4px}
+  .zj-note{font-size:12px;line-height:1.45}
+}
+/* 看得見的高度只剩 300px 以下（橫拿手機又叫出螢幕鍵盤；engine.js 照 visualViewport 加上 zj-low）：
+   收起竹簡與說明，只留問題、輸入框、字數和兩顆按鈕 */
+#zhiji.zj-low{padding:6px}
+#zhiji.zj-low .zj{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 16px}
+#zhiji.zj-low .zj-slip,#zhiji.zj-low .zj-note{display:none}
+#zhiji.zj-low .zj-main{gap:6px}
+#zhiji.zj-low .zj-q{font-size:17px;line-height:1.3}
+#zhiji.zj-low #zj-in{min-height:40px;font-size:18px}
+#zhiji.zj-low .zj-cnt{margin-top:-3px}
+#zhiji.zj-low .zj .row .btn{min-height:40px;padding:6px 14px}
+html.big .zj-note,html.big .zj-cnt{font-size:15px}
+/* 太史公曰（@epitaph）：放得下時，一片片直書的竹簡由右往左排開，兩道編繩橫過；不然（或按了「白話」）是附白話的橫排。
+   卡片最高到畫面高：放不下的句子在 .ep-body 裡面捲動（捲到底不會帶著後面的畫面一起捲），下面還有內容時下緣淡出（ep-more）；
+   三顆按鈕（白話／存成圖片／繼續）在 .ep-row，一直在卡片最下面看得到 */
+#epi{z-index:25;display:flex;overflow:hidden;background:rgba(9,7,5,.93)}
+.ep-in{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(1120px,100%);max-height:100%;min-height:0;animation:fin .6s ease}
+.ep-in:focus,.ep-body:focus{outline:none}
+.ep-body{display:grid;justify-items:center;width:100%;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ep-in.ep-more .ep-body{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),rgba(0,0,0,.08));mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),rgba(0,0,0,.08))}
+.ep-v{position:relative;display:flex;flex-direction:row-reverse;justify-content:center;align-items:flex-start;gap:calc(var(--fs) * .32);padding:4px 0}
+.ep-v::before,.ep-v::after{content:"";position:absolute;left:-12px;right:-12px;z-index:1;height:4px;border-radius:2px;background:linear-gradient(#5d4023,#2d1e10);box-shadow:0 2px 3px rgba(0,0,0,.4);pointer-events:none}
+.ep-v::before{top:calc(var(--fs) * .55)}
+.ep-v::after{bottom:calc(var(--fs) * .55)}
+.ep-s{display:flex;justify-content:center;width:calc(var(--fs) * 1.6);height:calc(var(--fs) * (var(--len) * 1.04 + 2.2));padding:calc(var(--fs) * 1.1) 0;border-radius:5px;background:var(--bamboo);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 0 0 1px rgba(60,40,15,.3)}
+.ep-s span{writing-mode:vertical-rl;font-size:var(--fs);line-height:1;letter-spacing:.04em;white-space:nowrap;color:var(--slip-ink)}
+.ep-h span{color:#8e2418;font-weight:700;letter-spacing:.14em}
+.ep-anim .ep-s{animation:epIn .55s ease-out calc(var(--i,0) * 110ms + 140ms) both}
+@keyframes epIn{from{opacity:0;transform:translateY(-12px)}}
+.ep-l{width:min(760px,100%);display:grid;gap:12px}
+.ep-l h2{margin:0;text-align:center;font-size:clamp(30px,5vw,44px);font-weight:400;letter-spacing:.3em;color:var(--paper)}
+.ep-l ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ep-l li{padding:8px 14px;border-left:3px solid var(--cin);background:rgba(236,220,182,.05)}
+.ep-t{margin:0;font-size:clamp(18px,2.1vw,22px);line-height:1.7;letter-spacing:.04em;color:#f2e3bf}
+.ep-w{margin:2px 0 0;font-size:clamp(14px,1.5vw,16px);line-height:1.7;color:var(--mute)}
+.ep-anim .ep-l li{animation:epIn .5s ease-out calc(var(--i,0) * 80ms + 120ms) both}
+.ep-row{flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ep-row .btn[aria-pressed=true]{border-color:var(--gold);background:rgba(201,164,92,.2)}
+.ep-row .btn[aria-busy=true]{opacity:.7;cursor:progress}
+@media (max-height:480px){
+  .ep-in{gap:8px}
+  .ep-l{gap:6px}
+  .ep-l h2{font-size:26px}
+  .ep-l ol{gap:5px}
+  .ep-l li{padding:4px 12px}
+  .ep-t{font-size:17px;line-height:1.55}
+  .ep-w{font-size:13px;line-height:1.5}
+  .ep-row .btn{min-height:40px;padding:6px 16px}
+}
+html.big .ep-t{font-size:clamp(20px,calc(2.1vw + 3px),25px)}
+html.big .ep-w{font-size:clamp(16px,calc(1.5vw + 3px),19px)}
+/* 存成圖片的備用路徑（iOS、App 內的瀏覽器）：圖放在畫面上，長按儲存 */
+#epimg{z-index:42;display:flex;overflow-y:auto;background:rgba(6,5,4,.985)}
+.ei{margin:auto;display:grid;justify-items:center;gap:10px;max-width:100%}
+.ei img{display:block;width:auto;height:auto;max-width:min(100%,540px);max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);border-radius:4px;box-shadow:0 16px 50px rgba(0,0,0,.7);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.ei p{margin:4px 0 0;font-size:19px;letter-spacing:.24em;color:var(--paper)}
+.ei small{font-size:13px;color:#8f826a}
+@media (hover:none){.ei small{display:none}}
+/* 片尾：這一局寫了知己的名字時，「完」下面先是兩行置中的獻詞，下面空一點才接篇名 */
+.cr .cr-zj{display:grid;justify-items:center;gap:2px;margin:clamp(0px,.4vh,4px) 0 clamp(12px,3.2vh,30px)}
+.cr .cr-zj p{color:#e2d3b0;letter-spacing:.1em}
+.cr .cr-zj b{font-weight:400;color:#f6e7c3;letter-spacing:.14em}
+.cr .cr-zj .cr-sig{font-size:clamp(13px,1.8vh,16px);color:#b9aa8a;letter-spacing:.16em}
+@media (max-height:480px){.cr .cr-zj{margin:0 0 8px}}
+@media (prefers-reduced-motion:reduce){
+  .zj,.ep-in,.ep-anim .ep-s,.ep-anim .ep-l li{animation:none!important}
+  #reveal.rv-hold::after{animation:none}
+  #tx .mut.go .mu i{animation:none;opacity:0}
+  #tx .mut.go .mu-end{animation:none;opacity:1}
+}
 </style>
 </head>
 <body>
@@ -4410,6 +4566,7 @@ const SCRIPT1 = String.raw`
 
 # h1_e_seer_food
 @add yi 1
+@set mem_mercy 1
 你把半塊乾糧塞進他手裡。他摸了摸，笑了，露出沒剩幾顆的牙。
 乞丐：不收錢的客人，瞎子也送你一句。
 乞丐：天還沒亮，就有一隊刑人提著灰漿桶從這裡走過，說是進宮去刷茅廁。
@@ -4446,6 +4603,7 @@ const SCRIPT1 = String.raw`
 - 用內力替他醒酒 -> h1_e_drunk_qi [jing >= 3]
 
 # h1_e_drunk_help
+@set mem_mercy 1
 你一把扶住他，讓他靠著牆坐下。
 衛士：好、好人……你不知道，宮裡的差事有多苦。
 衛士：主公每天天一亮就要上茅廁，我們天不亮就得去站崗，連口熱飯都吃不上……
@@ -5147,6 +5305,8 @@ const SCRIPT1 = String.raw`
 可是你沒有走遠。
 過了不久，你用漆塗遍全身，讓皮膚潰爛生瘡；又吞下燒紅的炭，把喉嚨燙啞。
 > 原文｜居頃之，豫讓又漆身為厲，吞炭為啞，使形狀不可知，行乞於市。｜過了不久，豫讓又用漆塗身，使皮膚〔長滿惡瘡|原文作「漆身為厲」：用漆塗身，讓皮膚長出像癩病一樣的瘡。厲，通「癩」〕，又〔吞下炭火|原文作「吞炭為啞」：吞下炭火，使聲音沙啞〕，把喉嚨燙啞，讓別人認不出他的樣子，在市集上乞討。
+// batch 5：吞炭之後，世上沒有人認得他，名字變成「？？？」；友人認出他時（@reveal）才還給他
+@alias 豫讓 ？？？
 @set beggar 1
 @learn qishen
 @add alert -2
@@ -5155,21 +5315,46 @@ const SCRIPT1 = String.raw`
 @show wife r
 一個熟悉的身影從你面前走過。是你的妻子。
 @if wife >= 3 -> c1_wife_hi
+她沒有停下腳步。
+// batch 5：想喊住她，說出口的只有「……」（@mute；三個選項都走同一條路）
+@mute 豫讓
+? 她就要走遠了。
+- 等一等！ -> c1_wife_lo
+- 是我啊。 -> c1_wife_lo
+- 回家等我。 -> c1_wife_lo
+
+# c1_wife_lo
+@mute off
 她看了你一眼，就走開了。
+@hide wife
 @jump c1_wife_end
 
 # c1_wife_hi
 她在你面前停了下來，彎腰放下半塊餅。
 她的手碰到了你的手，愣了一下。
-你多想叫她的名字，喉嚨裡卻只擠得出沙啞的氣聲。
+你多想叫她的名字。
+@mute 豫讓
+? 她的手，還停在你的手上。
+- 別怕，是我。 -> c1_wife_hi2
+- 這些日子，苦了你。 -> c1_wife_hi2
+- 對不起。 -> c1_wife_hi2
+
+# c1_wife_hi2
+@mute off
+喉嚨裡，卻只擠得出沙啞的氣聲。
 她搖了搖頭，像是在笑自己想太多，轉身走了。
+@hide wife
 
 # c1_wife_end
 > 原文｜其妻不識也。｜連他的妻子都認不出他來。
+// v4 的存檔若存在這張原文卡，妻子還在台上（v4 在卡片之後才 @hide wife）：這裡再藏一次。正常流程裡她已經退場，這行不做事
 @hide wife
 @show friend r
 友人經過你身邊，忽然停下腳步，盯著你的眼睛。
 > 友人｜汝非豫讓邪？｜你不是豫讓嗎？
+// batch 5：知己認出了他，名字回來了
+@reveal 豫讓
+吞炭以後，這是第一次有人叫出你的名字。
 豫讓：（沙啞地）是我。
 @if fr >= 2 -> c1_fr_hi
 友人：（退了半步）你……你是瘋了不成？
@@ -5187,6 +5372,7 @@ const SCRIPT1 = String.raw`
 - 算了。我累了，不想再報仇了 -> e1_hermit_late {yi <= 2}
 
 # c1_refuse
+@set mem_fr "refuse"
 豫讓：不。
 > 豫讓｜既已委質臣事人，而求殺之，是懷二心以事其君也。且吾所為者極難耳！然所以為此者，將以愧天下後世之為人臣懷二心以事其君者也。｜已經獻身做了人家的臣子，卻又想殺他，這是懷著二心侍奉君主。我選的路確實極難，但我之所以這樣做，就是要讓天下後世那些懷著二心侍奉君主的臣子感到羞愧。
 友人：……
@@ -5237,6 +5423,7 @@ const SCRIPT1 = String.raw`
 趙襄子：留下他吧。趙家正缺識時務的人。
 你叩頭謝恩。那顆塗了漆的頭顱，卻從此夜夜出現在你的夢裡。
 @set two 1
+@set mem_fr "two"
 @jump c1_two_a
 
 # e1_hermit
@@ -5255,6 +5442,7 @@ const SCRIPT1 = String.raw`
 @jump c1_hermit_end
 
 # e1_hermit_late
+@set mem_fr "rest"
 豫讓：（沙啞地）算了。
 豫讓：漆也塗了，炭也吞了。我累了。
 友人：（握住你的手）這樣也好。回家吧，嫂子還在等你。
@@ -5575,6 +5763,7 @@ const SCRIPT1 = String.raw`
 豫讓：（沙啞地）……你說得對。
 友人：（鬆了一口氣）這才對。活著，才有機會。
 @set fadv 1
+@set mem_fr "two"
 @hideall
 @bg hall
 @bgm calm
@@ -6757,6 +6946,7 @@ const SCRIPT2 = String.raw`
 
 # c2_spare
 @add yi 1
+@set mem_mercy 1
 聶政：你走吧。冤冤相報，什麼時候才是盡頭？
 他愣了很久，才撿起刀。
 仇家：……那我這三天的隊，不就白排了。
@@ -6948,6 +7138,7 @@ const SCRIPT2 = String.raw`
 - 推辭，這份禮太重了 -> c2_refuse
 
 # c2_refuse
+@set mem_gold "refused"
 @add yi 1
 @add yan 1
 > 聶政｜臣所以降志辱身居市井屠者，徒幸以養老母；老母在，政身未敢以許人也。｜我之所以降低志向、委屈自己，在市井裡當屠夫，只是希望能奉養老母親。老母親還在，我聶政這條命，不敢答應交給別人。
@@ -6960,6 +7151,7 @@ const SCRIPT2 = String.raw`
 // ─── 收金：孝義難全 ───
 # c2_gold
 @set gold 1
+@set mem_gold "took"
 @add yi -1
 @add yan 1
 @note 你收下了黃金百溢
@@ -7711,6 +7903,7 @@ const SCRIPT2 = String.raw`
 # h2_market_give
 @add yi 1
 @add money -1
+@set mem_mercy 1
 乞丐：大爺是好人！我告訴您一件事……
 乞丐：相府後牆那棵老槐樹，夜裡沒人看守，我常翻進去找吃的。
 乞丐：相府廚房的剩菜，我給五顆星。
@@ -8068,6 +8261,7 @@ const SCRIPT2 = String.raw`
 # h2_e_boy_let
 @add money -1
 @add yi 1
+@set mem_mercy 1
 你沒有追。那孩子瘦得只剩一把骨頭，大概也是餓急了。
 他鑽進人堆前回頭看了你一眼，見你沒有動，愣了一愣，才一溜煙跑了。
 你想起當年剛逃到齊國的時候，自己也曾為了一口飯發愁。
@@ -8890,6 +9084,8 @@ const SCRIPT2 = String.raw`
 @sfx slash
 你舉起{=wname}，對準了自己的臉。
 > 原文｜因自皮面決眼，自屠出腸，遂以死。｜接著，他自己割破臉皮、挖出雙眼，又剖腹出腸，就這樣死了。
+// batch 5：世上從此沒有人知道他是誰，名字變成「？？？」；只有聶榮到韓國認屍（c2_go 的 @reveal）才還給他
+@alias 聶政 ？？？
 @bg hanmarket
 @bgm sad
 > 原文｜韓取聶政屍暴於市，購問莫知誰子。於是韓縣之，有能言殺相俠累者予千金。久之莫知也。｜韓國把聶政的屍體擺在市集上〔示眾|原文作「暴」：曝露、示眾〕，懸賞查問，卻沒人知道他是誰家的人。於是韓國〔懸賞|原文作「縣」，同「懸」：懸賞〕：能說出刺殺宰相俠累的是誰，就賞千金。過了很久，還是沒有人知道。
@@ -9082,11 +9278,22 @@ const SCRIPT2 = String.raw`
 @if rong >= 4 -> c2_rong_knew
 @if rong <= 1 -> c2_rong_waver
 聶榮：他出門那天，回頭看了我好久。原來，那是在跟我道別。
+// batch 5：聶榮記得的話。寫成「聶政：」，引擎會顯示成「？？？：」——世上已經沒有他的名字，她還記得他
+你想起那天他說的話。
+@show niezheng l
+聶政：姊，磨刀石先放你這裡。過些日子，我就回來拿。
+@hide niezheng
+那塊磨刀石，到現在還擱在灶台邊。
 @jump c2_rong_choice
 
 # c2_rong_knew
 聶榮：我早就知道。從娘下葬那天起，我就知道他總有一天會去做這樣的事。
 聶榮：他把自己的臉都毀了，就是怕連累我。這個傻弟弟。
+他出門那天，只對你說了一句話。
+@show niezheng l
+聶政：姊，磨刀石先放你這裡。
+@hide niezheng
+那時候你就知道，他不會回來拿了。
 @jump c2_rong_choice
 
 # c2_rong_waver
@@ -9094,6 +9301,9 @@ const SCRIPT2 = String.raw`
 聶榮：他走的時候，連一句話都沒有留給我。我在他心裡，到底算什麼？
 你在灶前坐了一整夜，火滅了也沒有發覺。
 天快亮時，你想起當年逃難，他把唯一的餅掰了一大半給你。
+@show niezheng l
+聶政：姊，你吃。我不餓。
+@hide niezheng
 @jump c2_rong_choice
 
 # c2_rong_choice
@@ -9102,6 +9312,7 @@ const SCRIPT2 = String.raw`
 - 留在齊國，守住這份平安 -> c2_stay2
 
 # c2_go
+@set mem_rong "went"
 @hideall
 @bg road
 @bgm sad
@@ -9110,6 +9321,8 @@ const SCRIPT2 = String.raw`
 @bg hanmarket
 市集上圍著很多人。躺在那裡的，果然是你的弟弟。
 > 原文｜立起，如韓，之市，而死者果政也，伏屍哭極哀，曰：「是軹深井里所謂聶政者也。」｜聶榮立刻起身前往韓國，來到市集，死者果然是聶政。她伏在屍體上哭得極其悲痛，說：「這是軹縣深井里那個叫聶政的人啊。」
+// batch 5：姊姊替他把名字找了回來
+@reveal 聶政
 @show crowd l
 > 市人｜此人暴虐吾國相，王縣購其名姓千金，夫人不聞與？何敢來識之也？｜這個人殘殺了我國的宰相，大王懸賞千金查問他的姓名，夫人沒聽說嗎？怎麼還敢來認他呢？
 > 聶榮｜聞之。然政所以蒙汙辱自棄於市販之閒者，為老母幸無恙，妾未嫁也。親既以天年下世，妾已嫁夫，嚴仲子乃察舉吾弟困汙之中而交之，澤厚矣，可柰何！｜我聽說了。但是聶政之所以蒙受恥辱，把自己埋沒在市井小販之間，是因為老母親還健在，我也還沒出嫁。如今母親已享盡天年離世，我也已經嫁人；嚴仲子在我弟弟困頓卑賤的時候賞識他、結交他，恩情深厚，他又能怎麼辦呢！
@@ -9126,6 +9339,7 @@ const SCRIPT2 = String.raw`
 
 // ─── 聶榮沒有去：無名之墓 ───
 # c2_stay2
+@set mem_rong "stayed"
 @hideall
 @bg home
 @bgm sad
@@ -9648,6 +9862,35 @@ const SCRIPT2 = String.raw`
 @hide sima
 油燈熄了。窗外，天快亮了。
 我：如果是我……我會怎麼回報一個真正懂我的人呢？
+// batch 5：「你的知己是誰？」（@zhiji），然後太史公替你寫一段太史公曰（@epitaph，內容在 DATA2.epitaph）
+@show sima c
+太史公還坐在那裡。他在微光裡笑了笑。
+司馬遷：在想怎麼回報之前，先想一想：那個真正懂你的人，是誰？
+司馬遷：寫在這片竹簡上吧。
+@zhiji
+// 有寫名字才走 epi_zj_yes。zhiji 還沒設定時是 0，而 0 != "" 也成立，所以後面再加上 && zhiji
+@if zhiji != "" && zhiji -> epi_zj_yes
+@if zhiji_none -> epi_zj_none
+司馬遷：不寫也好。有些名字，放在心裡就夠了。
+司馬遷：要是還沒遇到，也不要緊。有些人，要走很遠的路才遇得到。
+@jump epi_slip
+
+# epi_zj_none
+司馬遷：一時寫不出來，也不要緊。
+司馬遷：有些人，要走很遠的路才遇得到。說不定，對方也在路上。
+@jump epi_slip
+
+# epi_zj_yes
+司馬遷：（看了竹簡一眼）「{=zhiji}」。
+司馬遷：能寫得出一個名字，你比很多人都幸運。
+
+# epi_slip
+天光照進窗來。司馬遷取出一片新的竹簡，提起了筆。
+我：太史公，這片要寫什麼？
+司馬遷：寫你。
+我：……這段，也會考嗎？
+司馬遷：這段不考。這段，給你留著。
+@epitaph
 @end trueall
 @credits
 `;
@@ -9778,7 +10021,39 @@ const DATA2 = {
     bad2_name: { t: '報上姓名', k: 'bad', c: 2, d: '韓國循線找到了齊國，連累了聶政的姊姊。' },
     bad2_fail: { t: '功敗垂成', k: 'bad', c: 2, d: '還沒走上台階，聶政就被拿下了。' },
     trueall: { t: '太史公曰', k: 'true', c: 3, d: '「立意較然，不欺其志。」你回答了太史公的問題。' }
-  }
+  },
+  // batch 5：終章 @epitaph 的「太史公曰」（design-b5.md §2.2）。這是本作自己寫的文言，不是《史記》原文，不可以放進原文卡。
+  // 照陣列順序顯示條件成立的句子。分成十格，每格最多一句，所以每局最多 10 句：
+  //   開頭｜豫讓（三選一）｜聶政、聶榮（四選一）｜不忍｜五巔｜太史公的老梗｜屢起｜遍歷｜知己（三選一：寫了／沒寫／一時寫不出來）｜結尾
+  // t 寫成時 24 字以內；把 {name} 算成 8 字、{=zhiji} 算成 12 字（兩者的上限）也不超過 24 字。不印次數，一律用 if 的門檻。
+  // 一定出現的只有開頭、知己（三選一：寫了／沒寫／一時寫不出來）、結尾：從選章直接進終章、什麼旗標都沒有時，這三句也是一段完整的話。
+  // 檢查：node qa/epitaph-check.js（輸出在 qa/epitaph-samples.txt）
+  epitaph: [
+    { t: '余作〈刺客列傳〉，使{name}讀之，達旦。', w: '我寫成〈刺客列傳〉，讓{name}讀一遍，一直讀到天亮。' },
+    // 豫讓（最多一句；真結局優先，其次是「二心」，其次是其他平行時空）
+    { if: 'end_true1', t: '讀至豫讓，使之三躍擊衣，一如竹簡所載。', w: '讀到豫讓，讓他三次躍起、擊刺趙襄子的衣服，就跟竹簡上記載的一樣。' },
+    { if: '!end_true1 && mem_fr == "two"', t: '嘗使豫讓委質於襄子，乃知其所以不為。', w: '曾經讓豫讓投靠趙襄子、做他的臣子，這才明白他當初為什麼不肯這樣做。' },
+    { if: '!end_true1 && mem_fr != "two" && (end_alt1_toilet || end_alt1_bridge || end_alt1_twokill || end_alt1_twofriend || end_alt1_hermit || end_alt1_mason || end_alt1_peak)',
+      t: '豫讓之事，別開一途，竹簡為之改字。', w: '豫讓的故事，另外走出了一條路，竹簡上的字也跟著改了。' },
+    // 聶政、聶榮（最多一句；真結局優先，其次是名字沒有傳下來，其次看百金收了沒有）
+    { if: 'end_true2', t: '聶政失其名，{name}隨其姊入韓，復之。', w: '聶政失去了自己的名字；{name}跟著他的姊姊到了韓國，替他找了回來。' },
+    { if: '!end_true2 && (mem_rong == "stayed" || end_alt2_escape)', t: '聶榮得全，而政名不傳，余為之擱筆。', w: '聶榮保全了性命，聶政的名字卻沒有傳下來；我只好為此放下了筆。' },
+    { if: '!end_true2 && mem_rong != "stayed" && !end_alt2_escape && mem_gold == "took"', t: '嚴仲子奉百金，受之易，報之難。', w: '嚴仲子捧來百金：收下很容易，要回報卻很難。' },
+    { if: '!end_true2 && mem_rong != "stayed" && !end_alt2_escape && mem_gold == "refused"', t: '辭百金以奉老母，孝先於義，其序不亂。', w: '推辭了百金，先奉養老母親；孝在義的前面，這個次序沒有亂。' },
+    // 路上的事
+    { if: 'mem_mercy', t: '{name}嘗見人阨困而不忍，余竊嘉之。', w: '{name}曾經看見別人落難，於心不忍；我私下很讚許。' },
+    { if: 'wudian_met >= 1', t: '途遇五巔高人，時代雖異，亦奇遇也。', w: '路上遇見了五巔的高人；雖然大家的時代對不上，也算是奇遇了。' },
+    // 太史公的老梗（快轉、讀檔、回頭，合成一句，輕輕帶過）
+    { if: 'skips + rewinds + loads >= 5', t: '韋編幾絕，余輒曰：此段會考。', w: '竹簡被翻來翻去，皮繩都快斷了；我每次都說：這段會考。' },
+    // deaths 只當作「不放棄」來寫
+    { if: 'deaths >= 3', t: '屢仆屢起，不改其志，可謂有恆矣。', w: '跌倒了好幾次，又一次次站起來，始終沒有改變心意，可以說很有恆心了。' },
+    { if: 'ends_total >= 1 && ends_got >= ends_total', t: '諸途盡歷，竹簡之變，無不見之。', w: '每一條路都走過了；竹簡上的種種變化，沒有一樣沒看過。' },
+    // 知己（三選一：寫了／沒寫／一時寫不出來）與結尾
+    { if: 'has_zhiji', t: '余問知己為誰，書曰「{=zhiji}」。', w: '我問{name}的知己是誰，{name}寫下：「{=zhiji}」。' },
+    { if: '!has_zhiji && !zhiji_none', t: '余問知己為誰，未書。或藏於心，或俟他日。', w: '我問{name}的知己是誰，{name}沒有寫。也許放在心裡，也許還在路上。' },
+    { if: 'zhiji_none', t: '余問知己為誰，一時未能書。他日遇之，未晚也。', w: '我問{name}的知己是誰，{name}一時寫不出來。等哪一天遇見了，也還不晚。' },
+    { t: '士為知己者死，{name}其以誠報之。', w: '士為知己者死。{name}，就用真心去回報懂你的人吧。' }
+  ]
 };
 
 </script>
@@ -18236,8 +18511,79 @@ const SFX = 'slash hit heart drum whoosh step miss clang coin hooves neigh'.spli
 const GAMES = ['robe', 'assault', 'duel'];
 const OPPS = ['captain', 'yuenv', 'guards', 'enemy', 'swordsman', 'bodyguard'];
 const ENTRY = ['start', 'ch1', 'inter', 'ch2', 'epi'];
-const BUILTIN_VARS = { clues: { n: '線索' }, days: { n: '剩餘天數', time: true } };
+// zhiji：終章 @zhiji 寫下的知己（字串，design-b5.md §2.1）；沒寫過時是空字串，不是 0
+// zhiji_none：寫的是「沒有」「不知道」「？？？」這類一時寫不出來的回答時是 1（這時 zhiji 是空字串）；寫了名字或先不寫是 0
+const BUILTIN_VARS = { clues: { n: '線索' }, days: { n: '剩餘天數', time: true }, zhiji: { n: '知己' }, zhiji_none: { n: '一時寫不出知己' } };
+const VAR_DEFAULT = { zhiji: '' };
 const SPECIAL_SPEAKERS = ['我', '太史公'];
+// 太史公曰（@epitaph，design-b5.md §2.1、§2.2）：只在 DATA2.epitaph 的 if 與 {=…} 裡看得到的計算值（唯讀，不存進 S.v）
+const EPI_COMPUTED = ['ends_got', 'ends_total', 'ends_true_got', 'ends_alt_got', 'ends_bad_got', 'deaths', 'wudian_met', 'loads', 'rewinds', 'skips', 'has_zhiji'];
+const EPI_MAX = 10;
+// DATA2.epitaph 不存在、是空的，或這一局一句都沒有成立時用的兩句
+const EPI_DEFAULT = [
+  { t: '書童{name}，從余讀〈刺客列傳〉，至於終篇。', w: '書童{name}跟著我讀〈刺客列傳〉，一直讀到最後。' },
+  { t: '士為知己者死。{name}其識之矣。', w: '「士為知己者死」，{name}大概懂了吧。' }
+];
+const ZHIJI_Q = '你的知己是誰？';
+const ZHIJI_MAX = 12;
+// 玩家自己打的名字（玩家的名字、知己）：
+// 1. 換行、Tab 收成空白；去掉控制字元、雙向控制符，以及看不見的字：零寬空白 U+200B、U+200C、U+2060、U+180E、
+//    韓文填充字 U+3164、U+115F、U+1160、U+FFA0、點字空白 U+2800、U+FEFF；零寬連接符 U+200D 只留在 emoji 組合裡（例如一家人的 emoji）；
+// 2. 詞語注釋的記號換成全形：半形「|」→「｜」、「〔」「〕」→「［」「］」，名字放進台詞後不會被當成〔詞|注釋〕；
+// 3. 空白收成一格、頭尾去空白；一個看得見的字都沒有時是空字串；
+// 4. 照字碼（code point）切到 max 個字；有 Intl.Segmenter 時只在字素邊界切，emoji（含膚色、ZWJ 組合）不會被切開
+const INVIS_RE = /[\u0000-\u001f\u007f-\u009f\u061c\u115f\u1160\u180e\u200b\u200c\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\u2800\u3164\ufeff\uffa0]/g;
+// \p{…} 寫成字串交給 RegExp：不支援的舊瀏覽器只是改用備用的判斷，不會整個檔案讀不進來
+const reU = (src, alt) => { try { return new RegExp(src, 'u'); } catch (e) { return alt; } };
+const PICT_RE = reU('^\\p{Extended_Pictographic}$', null);
+// 看得見的字：不是空白、格式字元（Cf）、單獨的組合記號（Mn、Me）
+const SEEN_RE = reU('[^\\s\\p{Cf}\\p{Mn}\\p{Me}\\p{Cc}]', /[^\s\u0300-\u036f\u00ad\u034f\u180b-\u180d\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufe00-\ufe0f\ufeff]/);
+const isPict = (c) => { const p = c.codePointAt(0); return PICT_RE ? PICT_RE.test(c) : p >= 0x1f000 || (p >= 0x2190 && p <= 0x2bff); };
+// U+FE0F（emoji 樣式）與膚色（U+1F3FB–1F3FF）掛在 emoji 後面
+const isEmoMod = (c) => { const p = c.codePointAt(0); return p === 0xfe0f || (p >= 0x1f3fb && p <= 0x1f3ff); };
+function keepZWJ(s) {
+  if (s.indexOf('\u200d') < 0) return s;
+  const cs = Array.from(s), out = [];
+  cs.forEach((c, i) => {
+    if (c !== '\u200d') { out.push(c); return; }
+    let j = out.length - 1;
+    while (j >= 0 && isEmoMod(out[j])) j--;
+    if (j >= 0 && isPict(out[j]) && i + 1 < cs.length && isPict(cs[i + 1])) out.push(c);
+  });
+  return out.join('');
+}
+function cleanName(s, max) {
+  max = max > 0 ? max : ZHIJI_MAX;
+  let x = String(s == null ? '' : s).replace(/[\t\n\r\v\f\u0085\u2028\u2029]+/g, ' ').replace(INVIS_RE, '');
+  x = keepZWJ(x).replace(/\|/g, '｜').replace(/〔/g, '［').replace(/〕/g, '］').replace(/\s{2,}/g, ' ').trim();
+  if (!SEEN_RE.test(x)) return '';
+  return cutText(x, max).trim();
+}
+// 「一時寫不出來」的知己（zhiji_none）：只有標點和空白，或者去掉頭尾的標點、空白和句尾語氣詞（啦、耶、喔…）之後
+// （不分大小寫）是下面其中一個。「無名」「沒有人比得上她」「小無」「阿明啦」這類真的名字照樣算寫了名字。
+const ZHIJI_NONE = ['沒有', '没有', '沒', '没', '無', '无', '不知道', '不曉得', '不晓得', '不清楚', '還沒', '還沒有', '还没', '还没有', '還沒遇到', '还没遇到', '沒有人', '没有人', '沒人', '没人', '無人', '无人', 'none', 'no', 'nobody', 'n/a'];
+const ZJ_P = /^[\s?？.。…⋯‥︙、，,!！~～\-－—]+|[\s?？.。…⋯‥︙、，,!！~～\-－—]+$/g;
+const ZJ_ONLY_P = /^[\s?？.。…⋯‥︙、，,!！~～\-－—]+$/;
+function zhijiNone(s) {
+  let x = String(s == null ? '' : s).trim().toLowerCase();
+  if (!x) return false; // 空的＝先不寫，不算
+  if (ZJ_ONLY_P.test(x)) return true;
+  x = x.replace(ZJ_P, '').replace(/(啦|耶|欸|誒|喔|哦|呢|吧|捏|啊|呀)$/, '').replace(ZJ_P, '');
+  return ZHIJI_NONE.indexOf(x) >= 0;
+}
+// 照字碼切到 max 個字，但只在字素（grapheme）邊界切：emoji、膚色、ZWJ 組合不會被切開（輸入框打字時也用它，不去空白）
+function cutText(s, max) {
+  s = String(s == null ? '' : s);
+  if (Array.from(s).length <= max) return s;
+  if (typeof Intl === 'undefined' || typeof Intl.Segmenter !== 'function') return Array.from(s).slice(0, max).join('');
+  let out = '', n = 0;
+  for (const g of new Intl.Segmenter('zh-Hant', { granularity: 'grapheme' }).segment(s)) {
+    const k = Array.from(g.segment).length;
+    if (n + k > max) break;
+    out += g.segment; n += k;
+  }
+  return out;
+}
 // 城中漫遊（design-v3.md §3、§5）
 const KINDS = ['place', 'npc', 'hidden'];
 const ROAM_KEYS = ['start', 'patrols', 'crowds', 'caught', 'night'];
@@ -18336,7 +18682,8 @@ function compile(src) {
       if (k.k === 'id') {
         const n = k.v;
         refs.add(n);
-        return (V) => { const x = V[n]; return x === undefined || x === null ? 0 : x; };
+        const d0 = Object.prototype.hasOwnProperty.call(VAR_DEFAULT, n) ? VAR_DEFAULT[n] : 0;
+        return (V) => { const x = V[n]; return x === undefined || x === null ? d0 : x; };
       }
       if (k.v === '(') {
         const e = or();
@@ -18476,6 +18823,23 @@ function parse(sources, extraNames) {
             break;
           }
           case 'game': { const p = rest.split(/\s+/); it.a = p[0] || ''; it.arg = p[1] || ''; if (!it.a) err('@game 少了遊戲名稱'); break; }
+          // design-b5.md §2.1：名字被抹去與歸還、說不出口的話、知己、太史公曰
+          case 'alias': {
+            const m = rest.match(/^(\S+)(?:\s+([\s\S]+))?$/);
+            if (!m) { err('格式應為 @alias 名字 顯示名（不寫顯示名＝取消）'); break; }
+            it.a = m[1]; it.b = (m[2] || '').trim();
+            if (!names.has(it.a)) err('@alias 的「' + it.a + '」不是角色名稱（要和「名字：台詞」用的名字一樣）');
+            if (Array.from(it.b).length > 8) warn('@alias 的顯示名超過 8 個字，名牌可能放不下：' + it.b);
+            break;
+          }
+          case 'reveal': it.a = one(); if (it.a && !names.has(it.a)) err('@reveal 的「' + it.a + '」不是角色名稱'); break;
+          case 'mute':
+            it.a = one();
+            if (it.a.toLowerCase() === 'off') it.a = 'off';
+            else if (it.a && !names.has(it.a)) err('@mute 後面要接角色名稱或 off：' + it.a);
+            break;
+          case 'zhiji': it.a = rest; break;
+          case 'epitaph': if (rest) warn('@epitaph 不需要參數，後面的文字不會用到'); break;
           default: err('未知指令 @' + c);
         }
       } else if (c0 === '?') {
@@ -18532,6 +18896,9 @@ function lint(P, data, opt) {
   const E = (at, m) => errors.push(at + '  ' + m);
   const W = (at, m) => warnings.push(at + '  ' + m);
   const exprOK = (e, at, what) => { const c = compile(e); if (c.err) E(at, what + '條件式錯誤（' + c.err + '）：' + e); return c; };
+  // mem_*（design-b5.md §2.3）：跨章保留的「這一局的關鍵抉擇」，不必寫進 DATA.vars；這裡收集劇本裡設定過的
+  const memSet = new Set();
+  L.forEach((it) => { if (it.t === 'c' && (it.c === 'set' || it.c === 'add' || it.c === 'rand') && it.v && /^mem_/.test(it.v)) memSet.add(it.v); });
   const refCheck = (c, D, at) => {
     c.refs.forEach((n) => {
       let m;
@@ -18539,6 +18906,8 @@ function lint(P, data, opt) {
       if ((m = n.match(/^move_(.+)$/)) && !(D.moves && m[1] in D.moves)) W(at, '條件用到未定義的武功 ' + n);
       // end_c<N> 是「第 N 章讀完」的旗標（跨章保留），不是結局
       if ((m = n.match(/^end_(.+)$/)) && !(m[1] in ENDS) && !/^c\d+$/.test(m[1])) W(at, '條件用到未定義的結局 ' + n);
+      if (/^mem_/.test(n) && !memSet.has(n)) W(at, '條件用到劇本裡從沒 @set 過的 ' + n);
+      if (EPI_COMPUTED.indexOf(n) >= 0) W(at, n + ' 只有在太史公曰（DATA2.epitaph 的 if 與 {=…}）裡才有值，這裡永遠是 0');
     });
   };
   // v_<地圖>_<地點>、f_<地圖>_<地點>、v_<地圖>__caught：引擎會顯示成「去過…」「發現…」
@@ -18551,6 +18920,7 @@ function lint(P, data, opt) {
   const shownName = (n, D) => {
     if (VARS[n] && VARS[n].n) return true;
     if (spotVar(n, D)) return true;
+    if (/^mem_/.test(n)) return true; // 引擎顯示成「先前的抉擇」
     return /^(clue|move|end)_/.test(n) && !!(D.clues || D.moves);
   };
   // 漫遊設定（DATA.hubs.<id>.roam，design-v3.md §5）
@@ -18664,6 +19034,7 @@ function lint(P, data, opt) {
       case 'check':
         if (!(VARS[it.stat] && VARS[it.stat].n)) W(it.at, '檢定的能力「' + it.stat + '」沒有顯示名稱');
         break;
+      case 'epitaph': if (!(Array.isArray(D2.epitaph) && D2.epitaph.length)) W(it.at, 'DATA2 沒有 epitaph（或是空的），@epitaph 會改用內建的兩句'); break;
       case 'if': case 'set': case 'add': if (it.e) refCheck(compile(it.e), D, it.at); break;
       case 'hub': {
         const H = D.hubs && D.hubs[a];
@@ -18715,6 +19086,42 @@ function lint(P, data, opt) {
     Object.keys(D.hubs || {}).forEach((k) => { delete D.hubs[k].__checked; });
     Object.keys(D.plans || {}).forEach((k) => { delete D.plans[k].__checked; });
   });
+  // 太史公曰（DATA2.epitaph，design-b5.md §2.2、§2.3）：t、w 都要有；if 要能解析；
+  // 用到的變數只能是計算值、zhiji、zhiji_none、存在的 end_*、劇本裡設定過的 mem_*；t 超過 24 字只警告
+  const epiKnown = (n) => EPI_COMPUTED.indexOf(n) >= 0 || n === 'zhiji' || n === 'zhiji_none' || memSet.has(n) ||
+    (/^end_/.test(n) && (n.slice(4) in ENDS || /^c\d+$/.test(n.slice(4))));
+  const epiExpr = (src, at, what) => {
+    const c = compile(src);
+    if (c.err) { E(at, what + '條件式錯誤（' + c.err + '）：' + src); return; }
+    c.refs.forEach((n) => {
+      if (epiKnown(n)) return;
+      if (/^mem_/.test(n)) E(at, what + '用到劇本裡從沒 @set 過的 ' + n);
+      else if (/^end_/.test(n)) E(at, what + '用到不存在的結局 ' + n);
+      else E(at, what + '用到太史公曰看不到的變數「' + n + '」（只能用 end_*、mem_*、zhiji、zhiji_none，或 ' + EPI_COMPUTED.join('、') + '）');
+    });
+  };
+  const epiLen = (s) => Array.from(String(s).replace(/\{name\}/g, '書童').replace(/\{=[^}]*\}/g, '〇〇').replace(/〔([^|〕]+)\|[^〕]*〕/g, '$1')).length;
+  if (D2.epitaph != null) {
+    const at0 = 'DATA2.epitaph';
+    if (!Array.isArray(D2.epitaph)) E(at0, 'DATA2.epitaph 應該是陣列 [ { t, w, if }, … ]');
+    else {
+      let always = 0;
+      D2.epitaph.forEach((x, k) => {
+        const at = at0 + '[' + k + ']';
+        if (!x || typeof x !== 'object' || Array.isArray(x)) { E(at, '應該是物件 { t, w, if }'); return; }
+        Object.keys(x).forEach((key) => { if (['t', 'w', 'if'].indexOf(key) < 0) W(at, '有不認得的欄位「' + key + '」（可用：t、w、if）'); });
+        if (typeof x.t !== 'string' || !x.t.trim()) E(at, '缺 t（文言）');
+        if (typeof x.w !== 'string' || !x.w.trim()) E(at, '缺 w（白話）');
+        if (x.if == null) always++;
+        else if (typeof x.if !== 'string' || !x.if.trim()) E(at, 'if 應該是條件式字串，例如 "end_true1 && mem_rong == \\"went\\""');
+        else epiExpr(x.if, at, 'if ');
+        [x.t, x.w].forEach((s) => { if (typeof s === 'string') s.replace(/\{=([^}]*)\}/g, (m, e) => { epiExpr(e, at, '{=' + e + '} '); return m; }); });
+        if (typeof x.t === 'string' && epiLen(x.t) > 24) W(at, 't 約 ' + epiLen(x.t) + ' 個字，超過 24 個字（存成圖片時一行直書可能放不下）：' + x.t);
+      });
+      if (always > EPI_MAX) W(at0, '有 ' + always + ' 句沒有 if（每局都會出現），超過一局最多顯示的 ' + EPI_MAX + ' 句');
+    }
+  }
+  if (D1.epitaph != null) W('DATA1.epitaph', 'epitaph 要寫在 DATA2 裡，DATA1.epitaph 不會用到');
   // 可達性
   const succ = (i) => {
     const it = L[i];
@@ -18814,7 +19221,8 @@ function createVM(opt) {
   const ENDS = Object.assign({}, D1.ends, D2.ends);
   const cast = Object.assign({}, CAST, opt.cast || {});
   const fx = opt.fx || function () {};
-  const S = { pos: 0, cur: 0, v: {}, bg: '', ch: {}, bgm: 'none', chap: 0, hud: false, name: opt.name || '書童' };
+  // alias：名字 → 顯示名（@alias）；mute：說不出話的角色名字，'' 是沒有（@mute）。兩者都跟著存檔與回頭的快照走
+  const S = { pos: 0, cur: 0, v: {}, bg: '', ch: {}, bgm: 'none', chap: 0, hud: false, name: opt.name || '書童', alias: {}, mute: '' };
   let rnd = opt.rng || Math.random;
   let pend = null;
   const vm = { S, P, L, LB, VARS, ENDS, cast, last: null, chk: null };
@@ -18830,6 +19238,7 @@ function createVM(opt) {
     if ((m = n.match(/^move_(.+)$/)) && Dd.moves && Dd.moves[m[1]]) return '武功：' + Dd.moves[m[1]].n;
     if ((m = n.match(/^end_(.+)$/)) && ENDS[m[1]]) return '結局「' + ENDS[m[1]].t + '」';
     if (n === 'mg_win') return '比武勝出';
+    if (/^mem_/.test(n)) return '先前的抉擇';
     if ((m = n.match(/^(v|f)_(.+)$/))) {
       const hubs = Dd.hubs || {};
       for (const h in hubs) {
@@ -18856,10 +19265,21 @@ function createVM(opt) {
     S.v[n] = nv;
     if (!quiet && !same(old, nv)) fx('var', n, old, nv, src || 'add');
   }
-  function interp(x) {
-    return String(x == null ? '' : x)
-      .replace(/\{name\}/g, S.name)
-      .replace(/\{=([^}]+)\}/g, (m, e) => { const v = ev(e); return typeof v === 'number' ? String(Math.round(v * 100) / 100) : String(v); });
+  // 一次掃過：{name} 與 {=…} 換成值之後不再掃第二遍（玩家的名字或知己裡就算有「{=…}」字樣，也只是照字顯示）
+  function interpWith(x, V) {
+    return String(x == null ? '' : x).replace(/\{name\}|\{=([^}]+)\}/g, (m, e) => {
+      if (e === undefined) return S.name;
+      const v = compile(e).fn(V);
+      return typeof v === 'number' ? String(Math.round(v * 100) / 100) : String(v == null ? '' : v);
+    });
+  }
+  function interp(x) { return interpWith(x, S.v); }
+  // 只複製「名字 → 顯示名」都是字串的項目（舊存檔沒有 alias，或格式不對時＝沒有改名）
+  function aliasOf(a) {
+    const o = {};
+    if (!a || typeof a !== 'object' || Array.isArray(a)) return o;
+    Object.keys(a).forEach((k) => { if (typeof a[k] === 'string' && a[k] && k !== '__proto__' && k !== 'constructor' && k !== 'prototype') o[k] = a[k]; });
+    return o;
   }
   function jumpTo(to) {
     if (to in LB) { S.pos = LB[to]; return true; }
@@ -18867,8 +19287,36 @@ function createVM(opt) {
     S.pos = L.length;
     return false;
   }
+  // sv：存檔版本（第五批起；見檔尾「舊存檔換算」）
   function snapAt(i) {
-    return { pos: i, v: clone(S.v), bg: S.bg, ch: Object.assign({}, S.ch), bgm: S.bgm, chap: S.chap, hud: S.hud, name: S.name };
+    return { pos: i, v: clone(S.v), bg: S.bg, ch: Object.assign({}, S.ch), bgm: S.bgm, chap: S.chap, hud: S.hud, name: S.name, alias: aliasOf(S.alias), mute: S.mute, sv: SAVE_VER };
+  }
+  // ---------- 太史公曰（@epitaph，design-b5.md §2.1、§2.2）----------
+  // 條件與 {=…} 看得到這一局的變數（end_*、mem_*、zhiji…）加上計算值；計算值由引擎的 opt.ext() 提供，has_zhiji 由這裡算
+  function epitaphCtx(ext) {
+    const V = Object.assign({}, S.v);
+    if (V.zhiji === undefined || V.zhiji === null) V.zhiji = '';
+    EPI_COMPUTED.forEach((k) => { V[k] = 0; });
+    if (ext && typeof ext === 'object') EPI_COMPUTED.forEach((k) => { if (ext[k] != null) V[k] = num(ext[k]); });
+    V.has_zhiji = typeof S.v.zhiji === 'string' && S.v.zhiji.trim() ? 1 : 0;
+    return V;
+  }
+  // 超過 10 句：留住第一句（開場）和最後兩句（收尾），中間照順序取到滿 10 句
+  const epiCap = (p) => (p.length <= EPI_MAX ? p : p.slice(0, 1).concat(p.slice(1, -2).slice(0, EPI_MAX - 3), p.slice(-2)));
+  function epitaphLines(ext) {
+    const V = epitaphCtx(ext);
+    // k：這一句在 DATA2.epitaph 裡的位置（內建的兩句是 -1）
+    const src = (Array.isArray(D2.epitaph) ? D2.epitaph : []).map((x, k) => ({ x, k })).filter((e) => e.x && typeof e.x === 'object' && typeof e.x.t === 'string' && e.x.t.trim());
+    let pass = src.filter((e) => typeof e.x.if !== 'string' || !e.x.if.trim() || truthy(compile(e.x.if).fn(V)));
+    const fallback = !pass.length;
+    if (fallback) pass = EPI_DEFAULT.map((x) => ({ x, k: -1 }));
+    // 名字留空時 {name} 是「書童」：句子裡的「書童{name}」先改成「{name}」再套名字，不會變成「書童書童」
+    // （只改句子本身；玩家寫的名字、知己裡就算有「書童書童」也照字顯示）
+    const nameless = S.name === '書童';
+    const iw = (s) => interpWith(typeof s !== 'string' ? '' : nameless ? s.replace(/書童\{name\}/g, '{name}') : s, V);
+    const ctx = {};
+    EPI_COMPUTED.forEach((k) => { ctx[k] = V[k]; });
+    return { lines: epiCap(pass).map((e) => ({ t: iw(e.x.t), w: iw(e.x.w), k: e.k })), fallback, total: pass.length, ctx };
   }
   function optView(o, k) {
     if (o.show && !truthy(ev(o.show))) return null;
@@ -18898,9 +19346,12 @@ function createVM(opt) {
       case 'shake': fx('shake'); return null;
       case 'flash': fx('flash'); return null;
       case 'chapter': {
+        // 跨章保留：end_*（結局）、mem_*（這一局的關鍵抉擇，design-b5.md §2.3）、zhiji 與 zhiji_none（這一局寫下的知己）；改名與失聲一律清掉
         const keep = {};
-        Object.keys(S.v).forEach((k) => { if (k.indexOf('end_') === 0) keep[k] = S.v[k]; });
+        Object.keys(S.v).forEach((k) => { if (k.indexOf('end_') === 0 || k.indexOf('mem_') === 0 || k === 'zhiji' || k === 'zhiji_none') keep[k] = S.v[k]; });
         S.v = keep;
+        S.alias = {};
+        S.mute = '';
         if (Object.keys(S.ch).length) { S.ch = {}; fx('hideall'); }
         S.chap = it.n;
         S.hud = false;
@@ -18957,6 +19408,15 @@ function createVM(opt) {
         return { t: 'end', id: a, e };
       }
       case 'credits': return { t: 'credits' };
+      // design-b5.md §2.1
+      case 'alias':
+        if (it.b) S.alias[a] = it.b; else delete S.alias[a];
+        fx('alias', a, it.b || '');
+        return null;
+      case 'reveal': return { t: 'reveal', who: a, from: own(S.alias, a) ? S.alias[a] : '' };
+      case 'mute': S.mute = a === 'off' ? '' : a; fx('mute', S.mute); return null;
+      case 'zhiji': return { t: 'zhiji', q: interp(it.a).trim() || ZHIJI_Q, max: ZHIJI_MAX };
+      case 'epitaph': return Object.assign({ t: 'epitaph' }, epitaphLines(typeof opt.ext === 'function' ? opt.ext() : null));
       default: fx('err', '未知指令 @' + it.c); return null;
     }
   }
@@ -19107,16 +19567,39 @@ function createVM(opt) {
     const r = pend;
     if (!r) return false;
     switch (r.t) {
-      case 'say': case 'title': pend = null; return true;
+      case 'say': case 'title':
+        pend = null;
+        if (r.muteTo) jumpTo(r.muteTo); // 說不出口的那一句（「……」）看完，才照選項跳過去
+        return true;
       case 'choice': {
         const o = L[r.idx].o[val];
         const view = r.opts.find((x) => x.i === val);
         if (!o || !view || !view.ok) return false;
         pend = null;
+        if (S.mute) {
+          // @mute（design-b5.md §2.1）：選項是他想說的話，引擎把它當成他的台詞，碎成「……」；
+          // 這一句等玩家（或自動、快進）看完才跳。S.cur 還停在抉擇上，這時存檔，讀回來會回到抉擇
+          fx('pick', r.idx, val, view.x, true);
+          pend = { t: 'say', kind: 's', who: S.mute, text: '……', tr: '', mute: true, tried: view.x, muteTo: o.to, idx: r.idx, at: r.at };
+          return true;
+        }
         fx('pick', r.idx, val, view.x);
         jumpTo(o.to);
         return true;
       }
+      case 'reveal':
+        pend = null;
+        if (own(S.alias, r.who)) { delete S.alias[r.who]; fx('alias', r.who, ''); }
+        return true;
+      case 'zhiji': {
+        // 一時寫不出來（「沒有」「？？？」…）：zhiji 是空字串、zhiji_none = 1；寫了名字或先不寫（空字串）：zhiji_none = 0
+        pend = null;
+        const z = cleanName(typeof val === 'string' ? val : '', ZHIJI_MAX), none = zhijiNone(z);
+        setVar('zhiji', none ? '' : z, true);
+        setVar('zhiji_none', none ? 1 : 0, true);
+        return true;
+      }
+      case 'epitaph': pend = null; return true;
       case 'check': {
         if (val && val.reroll && r.canReroll) {
           setVar('neili', num(S.v.neili) - 1, false, 'reroll');
@@ -19178,13 +19661,16 @@ function createVM(opt) {
   };
   vm.start = function (label) {
     pend = null;
-    S.v = {}; S.ch = {}; S.bg = ''; S.bgm = 'none'; S.hud = false; S.chap = 0;
+    S.v = {}; S.ch = {}; S.bg = ''; S.bgm = 'none'; S.hud = false; S.chap = 0; S.alias = {}; S.mute = '';
     vm.last = null; vm.chk = null;
     S.pos = label in LB ? LB[label] : 0;
     S.cur = S.pos;
   };
   vm.snap = function () { const s = snapAt(S.cur); s.chk = vm.chk ? Object.assign({}, vm.chk, { chk: undefined }) : null; return s; };
+  // 讀檔、繼續上次、重新開始本章、回到上一個抉擇都經過這裡：沒有 sv（第五批以前存的）就先換算位置（migrateSnap）
   vm.restore = function (sn) {
+    sn = migrateSnap(sn);
+    if (!sn || typeof sn !== 'object') sn = {};
     pend = null;
     S.pos = S.cur = sn.pos || 0;
     S.v = clone(sn.v || {});
@@ -19193,12 +19679,15 @@ function createVM(opt) {
     S.bgm = sn.bgm || 'none';
     S.chap = sn.chap || 0;
     S.hud = !!sn.hud;
-    if (sn.name) S.name = sn.name;
+    // 舊存檔沒有 alias／mute：當作沒有改名、沒有失聲
+    S.alias = aliasOf(sn.alias);
+    S.mute = typeof sn.mute === 'string' ? sn.mute : '';
+    if (typeof sn.name === 'string' && cleanName(sn.name, 8)) S.name = cleanName(sn.name, 8);
     if (sn.chk !== undefined) vm.chk = sn.chk;
   };
   vm.pending = () => pend;
   vm.setRng = (f) => { rnd = f; };
-  vm.setName = (n) => { S.name = n || '書童'; };
+  vm.setName = (n) => { S.name = cleanName(n, 8) || '書童'; };
   vm.data = D;
   vm.eval = ev;
   vm.pretty = pretty;
@@ -19206,6 +19695,10 @@ function createVM(opt) {
   vm.interp = interp;
   vm.planOdds = planOdds;
   vm.gameInfo = gameInfo;
+  // 太史公曰：用指定的計算值重算這一局會出現哪些句子（測試與工具用；不改變狀態）
+  vm.epitaph = (ext) => epitaphLines(ext);
+  // 名牌上顯示的名字：有 @alias 時是顯示名；「我」是玩家的名字
+  vm.speaker = (w) => (!w ? '' : own(S.alias, w) && S.alias[w] ? S.alias[w] : w === '我' ? S.name : w);
   // ---------- 城中漫遊（design-v3.md §3 Contract A）----------
   // 漫遊畫面讓警戒上升：只接受 alert；夾在 min／max 之間；送出 fx('var', …, 'roam') 讓引擎跳提示；回傳新值
   vm.roamBump = function (name, delta) {
@@ -19243,6 +19736,61 @@ function createVM(opt) {
   return vm;
 }
 
+// ---------- 舊存檔換算（存檔版本 sv，第五批起）----------
+// 快照（存檔三格、繼續上次、章節存點、回到上一個抉擇）裡的 pos 是劇本項目陣列 L 的編號。劇本插入或刪掉行之後，
+// 舊編號會指到別的地方，所以第五批起每個快照都記下 sv（存檔版本 SAVE_VER）。沒有 sv 的快照是 v4（第五批以前上線的版本）存的。
+// vm.restore 用下面的對照表把舊編號一路換到現在的版本（快照裡的 chk、last 一起換），再補上 alias:{}、mute:''、sv。
+// 存在瀏覽器裡的舊快照不會被改寫，所以讀幾次都只換算一次。抉擇的「讀過」記號（skx2-read）由 engine.js 開機時換一次（記在 skx-ver）。
+// 對照表由 node tools/posmap.js --write 產生（比對 tools/v4/ 凍結的 v4 劇本和 src/ 的劇本），不要手改；
+// node tools/lint2.js 會重新產生一次，和這裡不一樣就報錯。
+// 格式：POSMAP[舊版本] = [[舊起點, 新起點], [舊起點, 新起點, 0], …]（照舊起點排序）：舊編號 p 落在某一段時，
+//   新編號 = 新起點 + (p − 舊起點)；第三個數字是 0 的段落是新版刪掉的項目，一律換成新起點（刪掉的地方之後第一個還在的項目）。
+// 以後再改版（例如 v5 → v6）：
+//   1. 改劇本之前，把 src/ch1.js、src/ch2.js 原封不動複製到 tools/v5/（凍結這一版）；
+//   2. SAVE_VER 改成 6；
+//   3. 改完劇本後執行 node tools/posmap.js --write：它替 tools/ 底下每一個凍結的版本產生「這一版 → 下一版」的表
+//      （v4 → v5 照舊、v5 → v6 是新的）；讀到更舊的存檔時一段一段換上去（v4 → v5 → v6）。
+const SAVE_VER = 5;
+// POSMAP-BEGIN（tools/posmap.js 產生，不要手改）
+const POSMAP = {
+  4: [[0,0],[817,818],[844,846],[1370,1373],[1378,1385],[1379,1387],[1383,1395],[1384,1397],[1389,1404],[1398,1414],[1442,1459],[1457,1475],[1731,1750],[2502,2522],[2653,2674],[2661,2683],[3238,3261],[3501,3525],[4102,4127],[4254,4284],[4257,4292],[4262,4300],[4265,4304],[4272,4312],[4286,4327],[4688,4750],[4690,4752]]
+};
+// POSMAP-END
+const svOf = (sn) => (sn && typeof sn.sv === 'number' && isFinite(sn.sv) ? sn.sv : 4);
+// 舊版本 from 的編號 p → 下一版的編號
+function mapPos(p, from) {
+  const T = POSMAP[from];
+  if (!T || !T.length || typeof p !== 'number' || !isFinite(p) || p < 0) return p;
+  p = Math.floor(p);
+  let lo = 0, hi = T.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (T[m][0] <= p) lo = m; else hi = m - 1; }
+  const r = T[lo];
+  if (p < r[0]) return p;
+  return r[2] === 0 ? r[1] : r[1] + (p - r[0]);
+}
+// 版本 v 的編號 p 一路換到 SAVE_VER
+function migratePos(p, v) {
+  for (let k = v == null ? 4 : v; k < SAVE_VER; k++) p = mapPos(p, k);
+  return p;
+}
+// 舊快照 → 新快照（傳回新的物件，不改原本的）；已經是新版的照原樣傳回
+function migrateSnap(sn) {
+  if (!sn || typeof sn !== 'object' || Array.isArray(sn)) return sn;
+  const v = svOf(sn);
+  if (v >= SAVE_VER) return sn;
+  const o = Object.assign({}, sn);
+  o.pos = migratePos(sn.pos, v);
+  // 快照裡的章節存點（chk）與上一個抉擇（last）：沒有 sv 時和外層同一版
+  ['chk', 'last'].forEach((k) => {
+    const x = o[k];
+    if (x && typeof x === 'object' && !Array.isArray(x)) o[k] = migrateSnap(typeof x.sv === 'number' ? x : Object.assign({}, x, { sv: v }));
+  });
+  o.alias = {};
+  o.mute = '';
+  o.sv = SAVE_VER;
+  return o;
+}
+
 function mulberry32(a) {
   return function () {
     a |= 0; a = (a + 0x6D2B79F5) | 0;
@@ -19252,7 +19800,9 @@ function mulberry32(a) {
   };
 }
 
-const CORE = { CAST, BGS, POS, MOODS, SFX, GAMES, OPPS, ENTRY, BUILTIN_VARS, KINDS, ROAM_DEF, spotKind, num, truthy, compile, tokenize, prettyWith, clueText, parse, lint, createVM, mulberry32 };
+const CORE = { CAST, BGS, POS, MOODS, SFX, GAMES, OPPS, ENTRY, BUILTIN_VARS, KINDS, ROAM_DEF, spotKind, num, truthy, compile, tokenize, prettyWith, clueText, parse, lint, createVM, mulberry32,
+  EPI_COMPUTED, EPI_DEFAULT, EPI_MAX, ZHIJI_Q, ZHIJI_MAX, ZHIJI_NONE, cleanName, cutText, zhijiNone,
+  SAVE_VER, POSMAP, mapPos, migratePos, migrateSnap };
 if (typeof module !== 'undefined' && module.exports) module.exports = CORE;
 else G.CORE = CORE;
 })(typeof window !== 'undefined' ? window : this);
@@ -19270,10 +19820,15 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const plain = (s) => String(s == null ? '' : s).replace(/〔([^|〕]+)\|[^〕]*〕/g, '$1');
 // 瀏覽器不允許 localStorage 時（例如某些學校電腦），改存在記憶體裡，至少這次遊玩期間能存讀檔
 const MEM = {};
+// 讀出來的型別和預設值不一樣（壞掉或被改過的資料：null、陣列、數字、字串…）時當作沒有，用預設值；
+// 預設值是 null 的（存檔三格、繼續上次）只接受物件
+const kindOf = (v) => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v);
 const store = {
   get(k, d) {
-    try { const v = localStorage.getItem(k); if (v != null) return JSON.parse(v); } catch (e) {}
-    try { return k in MEM ? JSON.parse(MEM[k]) : d; } catch (e) { return d; }
+    const want = d === null ? 'object' : kindOf(d);
+    try { const v = localStorage.getItem(k); if (v != null) { const x = JSON.parse(v); if (kindOf(x) === want) return x; } } catch (e) {}
+    try { if (k in MEM) { const x = JSON.parse(MEM[k]); if (kindOf(x) === want) return x; } } catch (e) {}
+    return d;
   },
   set(k, v) { const s = JSON.stringify(v); MEM[k] = s; try { localStorage.setItem(k, s); } catch (e) {} },
   del(k) { delete MEM[k]; try { localStorage.removeItem(k); } catch (e) {} }
@@ -19308,7 +19863,9 @@ Object.keys(CHX).forEach((k) => { if (CHX[k] && CHX[k].n) CAST[k] = CHX[k].n; })
 const vm = C.createVM({
   scripts: [typeof SCRIPT1 === 'string' ? SCRIPT1 : '', typeof SCRIPT2 === 'string' ? SCRIPT2 : ''],
   data: [typeof DATA1 === 'object' && DATA1 ? DATA1 : {}, typeof DATA2 === 'object' && DATA2 ? DATA2 : {}],
-  names: Object.keys(CAST).map((k) => CAST[k]), cast: CAST, fx: onFx
+  names: Object.keys(CAST).map((k) => CAST[k]), cast: CAST, fx: onFx,
+  // 太史公曰的計算值（結局收集、早夭次數、五巔、讀檔／回頭／快進次數）：@epitaph 時才向引擎要（design-b5.md §2.1）
+  ext: () => epiCtx()
 });
 vm.P.errors.forEach((e) => console.warn('[劇本]', e));
 const S = vm.S;
@@ -19337,13 +19894,44 @@ function loadSet() {
   ['music', 'amb', 'sfx', 'depth', 'shake', 'big', 'op'].forEach((k) => { if (typeof raw[k] === 'boolean') s[k] = raw[k]; });
   if (raw.roam === 'list') s.roam = 'list';
   if (raw.zoom === 'near') s.zoom = 'near';
-  if (typeof raw.name === 'string') s.name = raw.name.slice(0, 8);
+  if (typeof raw.name === 'string') s.name = C.cleanName(raw.name, 8);
   return s;
 }
 const SET = loadSet();
 const saveSet = () => store.set('skx-set', SET);
 const GOT = store.get(K.ends, {});
+// 抉擇的「讀過」記號（skx2-read）的鍵是抉擇在劇本裡的編號。第五批（v5）插了新行，v4 存下的編號照 core.js 的 POSMAP 換成新的。
+// skx-ver 記著這台瀏覽器的紀錄是第幾版：沒有或比 SAVE_VER 小時換一次，換好寫上 skx-ver（重新整理不會再換第二次）。
+// 新玩家沒有 skx2-read，只寫 skx-ver。換到的位置不是抉擇（舊版的抉擇被刪掉了）就丟掉。瀏覽器不讓用 localStorage 時整段跳過。
+// 清除資料不清 skx-ver（它記的是紀錄的格式，不是玩家的資料）
+const K_VER = 'skx-ver';
+(function readMigrate() {
+  let ls = null;
+  try { ls = window.localStorage; } catch (e) { return; }
+  if (!ls) return;
+  try {
+    const ver = +ls.getItem(K_VER) || 0;
+    if (ver >= C.SAVE_VER) return;
+    const raw = ls.getItem(K.read);
+    let old = null;
+    try { old = raw == null ? null : JSON.parse(raw); } catch (e) { old = null; }
+    if (old && typeof old === 'object' && !Array.isArray(old)) {
+      const from = Math.max(4, ver), out = {};
+      Object.keys(old).forEach((k) => {
+        if (!/^\d+$/.test(k) || !Array.isArray(old[k])) return;
+        const q = C.migratePos(+k, from), it = vm.L[q];
+        if (!it || it.t !== 'q') return;
+        const o = out[q] || (out[q] = []);
+        old[k].forEach((b) => { if (Number.isInteger(b) && b >= 0 && b < it.o.length && o.indexOf(b) < 0) o.push(b); });
+      });
+      ls.setItem(K.read, JSON.stringify(out));
+      // skx-ver 寫不進去：把舊的記號放回去，下次開遊戲再換（不會換兩次）
+      try { ls.setItem(K_VER, String(C.SAVE_VER)); } catch (e) { ls.setItem(K.read, raw); throw e; }
+    } else ls.setItem(K_VER, String(C.SAVE_VER));
+  } catch (e) { /* 存不進去：下次開遊戲再換 */ }
+})();
 const READ = store.get(K.read, {});
+Object.keys(READ).forEach((k) => { if (!Array.isArray(READ[k])) delete READ[k]; });
 // 天下五巔榜：遇過誰跨章記住（met_<id> 是一般劇情變數，每章開始都會清空；第一章遇得到兩位、第二章三位）
 const K_MET = 'skx-met';
 const MET = (() => { const m = store.get(K_MET, {}); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; })();
@@ -19352,8 +19940,19 @@ function metNote(k, v) {
   MET[k.slice(4)] = 1;
   store.set(K_MET, MET);
 }
+// 遊玩統計（design-b5.md §2.3）：讀檔／繼續上次、回到上一個抉擇／重新開始本章、打開快進的次數，跨局記在 skx-stats；
+// 只給太史公曰的條件用。知己的名字記在 skx-zhiji（只在這台裝置的瀏覽器裡）
+const K_STATS = 'skx-stats', K_ZHIJI = 'skx-zhiji';
+const STATS = (() => {
+  const raw = store.get(K_STATS, {}), o = { loads: 0, rewinds: 0, skips: 0 };
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) Object.keys(o).forEach((k) => { const v = raw[k]; if (typeof v === 'number' && isFinite(v) && v > 0) o[k] = Math.floor(v); });
+  return o;
+})();
+function statBump(k) { STATS[k] = (STATS[k] || 0) + 1; store.set(K_STATS, STATS); }
 vm.setName(SET.name || '書童');
 let mode = 'title', back = 'title', auto = false, skip = false, ctrl = false;
+// 快進的計數與按住 Ctrl 的狀態（見 setSkip、ctrlArm）
+let skipCounted = false, ctrlSt = 0, ctrlT = 0, ctrlUsed = false;
 let units = [], typing = false, tyT = null, autoT = null, skipT = null, cardT = null, diceT = null, diceW = null;
 let front = 'A', stageBG = '', cur = null, planSel = {}, guardUntil = 0;
 // 城中沙盤（roam.js）的 handle 與狀態
@@ -19362,6 +19961,8 @@ let roamH = null, roamPaused = false, roamDirty = false, roamTok = 0;
 const guard = (ms) => { guardUntil = performance.now() + (ms || 500); };
 const focusBox = (el) => { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); };
 let LOG = [];
+// 對話紀錄最多留 300 筆（台詞、抉擇、太史公曰都經過這裡）
+function logPush(o) { LOG.push(o); while (LOG.length > 300) LOG.shift(); }
 const BOX = $('#box'), NM = $('#nm'), TX = $('#tx'), IND = $('#ind');
 
 // 音量與開關只在有變化（或聲音剛啟動）時才送給 audio.js
@@ -19526,6 +20127,9 @@ function tKeeps() {
   }
   if ((mode === 'play' || mode === 'choice') && !BOX.classList.contains('off')) { add(hard, BOX); add(hard, NM); }
   if (mode === 'choice') { add(hard, $('#choice .cq')); add(hard, $('#choice .cl2')); }
+  if (mode === 'reveal') add(hard, $('#reveal .rv-slip'));
+  if (mode === 'zhiji') add(hard, $('#zhiji .zj'));
+  if (mode === 'epi') add(hard, $('#epi .ep-in'));
   if (mode === 'dice') add(hard, $('#dice .dc'));
   if (mode === 'card') add(soft, $('#card .cd'));
   return { hard, soft: hard.concat(soft) };
@@ -19721,7 +20325,7 @@ function flash() {
 const hoverMQ = matchMedia('(hover: hover) and (pointer: fine)');
 const DP = { raf: 0, tx: 0, ty: 0, x: 0, y: 0, on: false };
 const depthWanted = () => !!SET.depth && hoverMQ.matches && !reduced();
-const depthCovered = () => !!roamH || ['title', 'hub', 'plan', 'game', 'credit'].indexOf(mode) >= 0 || document.body.classList.contains('mgon');
+const depthCovered = () => !!roamH || ['title', 'hub', 'plan', 'game', 'credit', 'zhiji', 'epi'].indexOf(mode) >= 0 || document.body.classList.contains('mgon');
 function depthApply(X, Y) {
   const b = X || Y ? 'translate3d(' + (-X * 11).toFixed(2) + 'px,' + (-Y * 7).toFixed(2) + 'px,0) scale(1.035)' : '';
   $('#bgA').style.transform = b; $('#bgB').style.transform = b;
@@ -19836,9 +20440,12 @@ function onFx(ev, a, b, c, d) {
     case 'pick': {
       const r = READ[a] || (READ[a] = []);
       if (r.indexOf(b) < 0) { r.push(b); store.set(K.read, READ); }
-      LOG.push({ n: '', h: '<span class="tag">抉擇</span>' + fmt(c) });
+      // d：@mute 時選的（那句話說不出口）。紀錄裡記的是接下來那一行「……」，這裡不另外記抉擇
+      if (!d) logPush({ n: '', h: '<span class="tag">抉擇</span>' + fmt(c) });
       break;
     }
+    // @alias 改名或還原時，對話框上正顯示他的台詞：名牌立刻跟著換
+    case 'alias': if (cur && cur.t === 'say' && cur.who === a && mode === 'play') nameBox(a); break;
     case 'err': console.error('[劇本]', a); break;
   }
 }
@@ -19860,6 +20467,9 @@ function render(r) {
     case 'game': game(r); break;
     case 'end': ending(r); break;
     case 'credits': credits(); break;
+    case 'reveal': revealBeat(r); break;
+    case 'zhiji': zhijiCard(r); break;
+    case 'epitaph': epitaph(r); break;
     case 'error': console.error(r.msg); toast('劇本出了問題：' + r.msg); break;
     default: showTitle();
   }
@@ -19869,22 +20479,27 @@ function say(r) {
   const voice = r.who === '太史公' || r.who === '太史公曰';
   BOX.classList.toggle('voice', voice);
   BOX.classList.remove('off');
-  let html, name;
+  // w：劇本上寫的說話者（真名）。名牌與紀錄都在顯示時才照 @alias 換成顯示名（design-b5.md §2.1）；
+  // 人偶的明暗（hl）照真名
+  let html;
+  const w = r.kind === 'o' ? (r.who && r.who !== '原文' ? r.who : '') : r.who || '';
   if (r.kind === 'o') {
-    name = r.who && r.who !== '原文' ? r.who : '';
     html = '<span class="tag">原文</span><span class="cl">' + fmt(r.text) + '</span><span class="tr">' + fmt(r.tr) + '</span>';
     TX.classList.remove('nar');
-    hl(name);
   } else {
-    name = r.who === '我' ? S.name : r.who;
     html = fmt(r.text);
-    TX.classList.toggle('nar', !r.who);
-    hl(r.who ? name : '');
+    TX.classList.toggle('nar', !w);
   }
-  NM.textContent = name;
-  LOG.push({ n: name, h: html });
-  if (LOG.length > 300) LOG.shift();
-  type(html);
+  hl(w === '我' ? S.name : w);
+  nameBox(w);
+  // @mute：紀錄記「……」，後面接淡淡的、劃掉的原話
+  logPush({ w, h: r.mute ? '<span class="lg-mu">……</span>' + (r.tried ? '<s class="lg-try">' + fmt(r.tried) + '</s>' : '') : html });
+  if (r.mute) muteType(r); else type(html);
+}
+// 名牌：有 @alias 時顯示顯示名（例如「？？？」），名牌的硃紅也褪成灰墨
+function nameBox(w) {
+  NM.textContent = spk(w);
+  NM.classList.toggle('anon', anonOf(w));
 }
 function type(html) {
   clearInterval(tyT); clearTimeout(autoT);
@@ -19904,10 +20519,11 @@ function type(html) {
 }
 function finish() {
   clearInterval(tyT);
+  clearTimeout(muT);
   TX.innerHTML = units.join('');
   typing = false;
   IND.classList.add('on');
-  if (skip) { clearTimeout(skipT); skipT = setTimeout(() => { if (skip && mode === 'play') proceed(); }, 55); }
+  if (skip) { clearTimeout(skipT); skipT = setTimeout(() => { if (skip && mode === 'play') skipAdv(); }, 55); }
   else if (auto) {
     const n = TX.textContent.length;
     autoT = setTimeout(() => { if (auto && mode === 'play' && !typing) proceed(); }, 900 + n * (AS[SET.as - 1] || 68));
@@ -19921,8 +20537,48 @@ function adv() {
   proceed();
 }
 function setAuto(v) { auto = v; if (v) skip = false; bar(); if (v && mode === 'play' && !typing && cur && cur.t === 'say') proceed(); }
-function setSkip(v) { const was = skip; skip = v; if (v) auto = false; bar(); if (v && !was) meta('skip'); if (v && mode === 'play' && cur && cur.t === 'say') { if (typing) finish(); else proceed(); } }
-function stopFlow() { auto = false; skip = false; ctrl = false; clearTimeout(autoT); clearTimeout(skipT); bar(); }
+// 快進：S 鍵、「快進」鈕立刻開關；按住 Ctrl 見下面的 ctrlDown。遊玩統計的 skips 每次快進只記一次，
+// 而且要真的跳過了一行才記（skipAdv）；cont：同一次按住 Ctrl 中途被抉擇打斷、接著再快進，不算新的一次
+function setSkip(v, cont) {
+  const was = skip;
+  skip = v;
+  if (v) auto = false;
+  bar();
+  if (v && !was && !cont) { skipCounted = false; meta('skip'); }
+  if (v && mode === 'play' && cur && cur.t === 'say') { if (typing) finish(); else skipAdv(); }
+}
+function skipAdv() { if (!skipCounted) { skipCounted = true; statBump('skips'); } proceed(); }
+function stopFlow() { auto = false; skip = false; ctrl = false; clearTimeout(autoT); clearTimeout(skipT); bar(); if (ctrlSt === 2) ctrlArm(); }
+// 按住 Ctrl 快進：單獨按住 0.35 秒以上才開始（慢慢按的 Ctrl+C 也不會被當成快進）；按著 Ctrl 時按了別的鍵（Ctrl+C、Ctrl+Tab…）或滾滾輪（縮放）就取消，
+// 這次不快進、也不算快進次數，放開 Ctrl 才重來。放開 Ctrl、視窗失焦就停。按住時遇到抉擇等畫面會先停，回到劇情後接著快進。
+// ctrlSt：0 沒按、1 按下了在等、2 快進中、3 這次不算（按了組合鍵）
+function ctrlArm() {
+  ctrlSt = 1;
+  clearTimeout(ctrlT);
+  ctrlT = setTimeout(function tick() {
+    if (ctrlSt !== 1) return;
+    if (mode !== 'play' && mode !== 'reveal') { ctrlT = setTimeout(tick, 200); return; }
+    ctrlSt = 2;
+    ctrl = true;
+    setSkip(true, ctrlUsed);
+    ctrlUsed = true;
+    if (mode === 'reveal') revealDone();
+  }, 350);
+}
+function ctrlDown() { if (!ctrlSt) { ctrlUsed = false; ctrlArm(); } }
+function ctrlCancel() {
+  if (!ctrlSt) return;
+  clearTimeout(ctrlT);
+  if (ctrl) { ctrl = false; setSkip(false); }
+  ctrlSt = 3;
+}
+function ctrlUp() {
+  clearTimeout(ctrlT);
+  const was = ctrl;
+  ctrlSt = 0;
+  ctrlUsed = false;
+  if (was) { ctrl = false; setSkip(false); }
+}
 function bar() {
   const b = (k) => $('#bar [data-b="' + k + '"]');
   b('auto').classList.toggle('on', auto);
@@ -20257,8 +20913,8 @@ function ending(r) {
     if (a === 'back' && vm.last) restoreSnap(vm.last);
     else if (a === 'restart') restartChapter();
     else showTitle();
-    // 連續回頭三次，太史公忍不住了
-    if (a === 'back' || a === 'restart') { if (++MT.back >= 3 && meta('back')) MT.back = 0; }
+    // 連續回頭三次，太史公忍不住了；回頭的次數也記進遊玩統計（太史公曰用）
+    if (a === 'back' || a === 'restart') { statBump('rewinds'); if (++MT.back >= 3 && meta('back')) MT.back = 0; }
   }));
   focusBox($('#card'));
   guard(700);
@@ -20362,13 +21018,703 @@ function credits() {
   hud();
   const n = ENDKEYS.filter((k) => GOT[k]).length, tot = ENDKEYS.length;
   const c = $('#credit');
+  // 這一局寫了知己的名字：「完」下面先是兩行獻詞（design-b5.md §2.1）——「謹以此篇，獻給我的知己　名字」和小一點的「—— 玩家的名字」。
+  // 用這一局的 zhiji（先不寫、一時寫不出來都是空字串＝沒有獻詞）；這一局沒經過知己卡（例如讀了舊存檔）才用 skx-zhiji
+  const zj = typeof S.v.zhiji === 'string' ? C.cleanName(S.v.zhiji, C.ZHIJI_MAX) : zjSaved();
+  const who = C.cleanName(S.name, 8) || '書童';
   // 片尾：「完」上方蓋一顆「刺」印（呼應開場閘門的「刺」字）和一顆小「魔改」；製作者與 AI 協作聲明照「關於本作」
   c.innerHTML = '<div class="cr fade-in"><div class="cr-s" aria-hidden="true"><span class="seal">刺</span><span class="seal mg">魔改</span></div><h2>完</h2>' +
+    (zj ? '<div class="cr-zj"><p class="k">謹以此篇，獻給我的知己　<b>' + esc(zj) + '</b></p><p class="cr-sig k">—— ' + esc(who) + '</p></div>' : '') +
     '<p>《史記‧刺客列傳》豫讓、聶政</p><p>終章連結〈魏公子列傳〉〈游俠列傳〉〈李將軍列傳〉</p>' +
     '<p class="cr-by">製作：' + esc(AUTHOR || '＿＿＿＿＿＿（班級／姓名）') + '</p><p class="cr-ai">劇本、程式、美術與音效由 AI（Claude）協助完成。</p>' +
     '<p class="cr-n">結局收集　' + n + '／' + tot + (n < tot ? '　還有結局沒看過：每次重玩，線索、擲骰和人物的知遇都會不一樣' : '　全部收集完成') +
     '</p><div class="cd"><div class="row"><button class="btn main" data-c="title">回到標題</button><button class="btn" data-c="ends">結局收集</button><button class="btn" data-c="quotes">名句原文</button></div></div></div>';
   c.classList.remove('hide');
+}
+
+// ---------- 第五批（design-b5.md §2）：名字被抹去與歸還、說不出口的話、知己、太史公曰 ----------
+// 字素（grapheme）為單位：emoji、膚色、組合字都不拆開
+const SEG = typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-Hant', { granularity: 'grapheme' }) : null;
+const graphemes = (s) => { s = String(s == null ? '' : s); return SEG ? Array.from(SEG.segment(s), (x) => x.segment) : Array.from(s); };
+const CTRL_RE = new RegExp('[' + String.fromCharCode(0) + '-' + String.fromCharCode(31) + String.fromCharCode(127) + ']', 'g');
+// 名牌上的名字：@alias 有設定時是顯示名，「我」是玩家的名字
+const spk = (w) => vm.speaker(w);
+const anonOf = (w) => !!w && Object.prototype.hasOwnProperty.call(S.alias, w) && !!S.alias[w];
+// 最近一次按下去的是滑鼠、觸控還是筆（知己卡要不要直接叫出螢幕鍵盤）
+let lastPtr = 'mouse';
+window.addEventListener('pointerdown', (e) => { lastPtr = e.pointerType || 'mouse'; }, true);
+// 卡片式的視窗（知己、太史公曰、圖片）：Tab 只在卡片裡打轉
+function trapTab(root, e) {
+  if (e.key !== 'Tab' || !root || root.classList.contains('hide')) return;
+  const f = Array.from(root.querySelectorAll('button,input')).filter((x) => !x.disabled && !x.classList.contains('hide') && x.offsetParent !== null);
+  if (!f.length) return;
+  const i = f.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && (i < 0 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+}
+
+// ---------- 名字歸還（@reveal）----------
+// 舞台上浮出一片竹簡：墨跡暈開的「？？？」，墨色褪去，真名一筆一筆由上往下寫上去（約 0.7–2 秒）。
+// 平常閱讀：寫完後停在竹簡上（下面出現閃動的 ▼），等玩家點一下、空白鍵或 Enter 才往下走；還在寫的時候點一下，先把名字寫完、一樣停住。
+// 自動播放：寫完再停 1.5 秒自己往下走。快進（S、快進鈕、按住 Ctrl）：0.3 秒的交叉淡入就走；演到一半按住 Ctrl 也會立刻結束。
+// 減少動態：0.3 秒的淡入後停住（自動播放時再停 1.5 秒）。剛出現的 0.45 秒內點擊不算（連按跳對話時不會誤觸）。只放一次 heart 音效
+let rvT = [], rvEnd = 0, rvHold = false;
+const rvClear = () => { rvT.forEach(clearTimeout); rvT = []; };
+function revealBeat(r) {
+  mode = 'reveal';
+  hud();
+  clearTimeout(autoT); clearTimeout(skipT);
+  IND.classList.remove('on');
+  const real = r.who === '我' ? S.name : r.who || '';
+  const from = r.from || '';
+  const fast = skip, red = !fast && reduced();
+  let el = $('#reveal');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'reveal';
+    el.className = 'hide';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'assertive');
+    document.body.appendChild(el);
+    el.addEventListener('click', (e) => { e.stopPropagation(); revealSkip(); });
+  }
+  rvClear();
+  const gNew = graphemes(real), gOld = graphemes(from);
+  const n = Math.max(gNew.length, gOld.length, 2);
+  // 沒有改名（只是強調）時直接寫名字；有改名時先讓「？？？」暈開、褪去，0.78 秒起才落筆
+  const t0 = from ? 780 : 240, step = 400, dur = 460;
+  const writeEnd = t0 + Math.max(0, gNew.length - 1) * step + dur;
+  // done：名字寫完（減少動態是淡入完）的時間
+  const done = fast || red ? 300 : writeEnd;
+  el.className = fast ? 'rv-fast' : red ? 'rv-red' : 'rv-run';
+  el.innerHTML = '<div class="rv-veil"></div><div class="rv-slip k" style="--k:' + Math.min(1, 3 / n).toFixed(3) + ';--t0:' + t0 + 'ms">' +
+    (from ? '<div class="rv-old" aria-hidden="true">' + gOld.map((c, i) => '<span style="--i:' + i + '">' + esc(c) + '</span>').join('') + '</div>' : '') +
+    '<div class="rv-new" aria-hidden="true">' + gNew.map((c, i) => '<span style="--i:' + i + '">' + esc(c) + '</span>').join('') + '</div></div>' +
+    '<span class="vh">' + esc(real) + '</span>';
+  el.classList.remove('hide');
+  if (!fast) rvT.push(setTimeout(() => AUX.sfx('heart'), red ? 0 : t0));
+  rvEnd = performance.now() + (fast ? 0 : done);
+  // 停住：平常閱讀與減少動態（不是自動、不是快進）；TEST.revealHold 時一律停住（截圖用）
+  rvHold = TEST.revealHold || (!fast && !auto);
+  if (!rvHold) {
+    const total = fast ? 300 : done + 1500;
+    rvT.push(setTimeout(() => el.classList.add('rv-out'), total - (fast ? 120 : red ? 200 : 320)));
+    rvT.push(setTimeout(revealDone, total));
+  } else rvT.push(setTimeout(() => el.classList.add('rv-hold'), done + 150));
+  if (!fast) guard(450);
+}
+// 點一下、空白鍵、Enter：剛出現的 0.45 秒內不算（免得連按跳對話時誤觸）；名字還在寫就先寫完（停住，0.25 秒後再按才往下走）；寫完了就往下走
+function revealSkip() {
+  if (mode !== 'reveal' || performance.now() < guardUntil) return;
+  const el = $('#reveal');
+  if (el && performance.now() < rvEnd) {
+    rvEnd = 0;
+    el.classList.add('rv-now');
+    if (rvHold) el.classList.add('rv-hold');
+    guard(250);
+    return;
+  }
+  revealDone();
+}
+function revealDone() {
+  if (mode !== 'reveal') return;
+  rvClear();
+  rvEnd = 0;
+  const el = $('#reveal');
+  if (el) { el.className = 'hide'; el.innerHTML = ''; }
+  mode = 'play';
+  proceed();
+}
+
+// ---------- 說不出口（@mute）----------
+// 選項的話先照字出現在對話框裡（名牌照 @alias），停一下，一個字一個字碎開、飄落，留下「……」（約 1 秒）；
+// 快進或減少動態時直接是「……」。碎的時候點一下（或空白鍵）立刻變成「……」；之後和一般台詞一樣等玩家、自動或快進
+let muT = 0;
+function muteHTML(tried) {
+  const segs = graphemes(plain(tried)), n = segs.length;
+  return segs.map((c, i) => {
+    if (/^\s+$/.test(c)) return c;
+    const dx = ((Math.random() * 2 - 1) * 9).toFixed(1), dy = (9 + Math.random() * 16).toFixed(1), rot = Math.round((Math.random() * 2 - 1) * 30);
+    const d = Math.round((n > 1 ? i / (n - 1) : 0) * 240 + Math.random() * 70);
+    return '<i style="--dx:' + dx + 'px;--dy:' + dy + 'px;--r:' + rot + 'deg;--d:' + d + 'ms">' + esc(c) + '</i>';
+  }).join('');
+}
+function muteType(r) {
+  clearInterval(tyT); clearTimeout(autoT); clearTimeout(muT);
+  units = ['<span class="mu-end">……</span>'];
+  typing = true;
+  IND.classList.remove('on');
+  TX.scrollTop = 0;
+  if (skip || reduced() || !r.tried) { finish(); return; }
+  TX.innerHTML = '<span class="mut"><span class="mu" aria-hidden="true">' + muteHTML(r.tried) + '</span><span class="mu-end">……</span></span>';
+  muT = setTimeout(() => {
+    const m = TX.querySelector('.mut');
+    if (!m || !typing) return;
+    m.classList.add('go');
+    muT = setTimeout(() => { if (typing && cur === r) finish(); }, 1000);
+  }, 380);
+}
+
+// ---------- 知己（@zhiji）----------
+// 一張竹簡卡：問題、一行輸入（最多 12 個字，照字碼算，emoji 不會被切開）、「寫上去」「先不寫」、一行說明。
+// 輸入框只先填這一局寫過的名字（S.v.zhiji，例如讀檔回到知己卡之前再寫一次）；不從 skx-zhiji 拿，共用電腦時不會看到別人寫的名字。
+// Enter 寫上去、Esc 先不寫；中文輸入法選字時的 Enter 只是確認候選字，不會送出。
+// 寫的名字存在 skx-zhiji（透過 store：瀏覽器不讓存時改存在記憶體），先不寫存空字串；也設定這一局的變數 zhiji。
+// 寫的是「沒有」「不知道」「？？？」這類一時寫不出來的回答（C.zhijiNone）：skx-zhiji 存空字串，引擎把 zhiji 設成空字串、zhiji_none 設成 1
+let zjComp = false, zjCompEnd = 0;
+function zjSaved() { const v = store.get(K_ZHIJI, ''); return typeof v === 'string' ? C.cleanName(v, C.ZHIJI_MAX) : ''; }
+function zjBuild() {
+  const el = document.createElement('div');
+  el.id = 'zhiji';
+  el.className = 'ov hide';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-labelledby', 'zj-q');
+  el.innerHTML = '<div class="zj">' +
+    '<div class="zj-slip k" aria-hidden="true"><span class="zj-pv"></span></div>' +
+    '<div class="zj-main"><h2 class="zj-q k" id="zj-q"></h2>' +
+    '<input id="zj-in" class="k" type="text" placeholder="寫一個名字" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-labelledby="zj-q" aria-describedby="zj-cnt zj-note">' +
+    '<div class="zj-cnt" id="zj-cnt"></div>' +
+    '<div class="row"><button type="button" class="btn main" data-z="w">寫上去</button><button type="button" class="btn" data-z="s">先不寫</button></div>' +
+    '<p class="zj-note" id="zj-note">只存在這台裝置的瀏覽器裡，不會傳到任何地方。</p></div></div>';
+  document.body.appendChild(el);
+  const inp = el.querySelector('#zj-in');
+  inp.addEventListener('compositionstart', () => { zjComp = true; });
+  inp.addEventListener('compositionend', () => { zjComp = false; zjCompEnd = performance.now(); zjSync(true); });
+  // 選字中先不截字（候選字還沒確定），確定之後再截到 12 個字
+  inp.addEventListener('input', (e) => { if (!zjComp && !e.isComposing) zjSync(true); });
+  inp.addEventListener('keydown', (e) => {
+    const ime = e.isComposing || e.keyCode === 229 || zjComp;
+    if (e.key === 'Enter') {
+      // Safari 的 compositionend 比確認選字的 Enter 早一點到：剛結束選字的 50 毫秒內也不算
+      if (ime || performance.now() - zjCompEnd < 50) return;
+      e.preventDefault();
+      if (e.repeat || performance.now() < guardUntil) return;
+      zjDone(true);
+    } else if (e.key === 'Escape' || e.key === 'Esc') {
+      if (ime) return; // 輸入法的 Esc 是取消選字
+      e.preventDefault();
+      zjDone(false);
+    }
+  });
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (b && mode === 'zhiji') zjDone(b.dataset.z === 'w'); });
+  el.addEventListener('keydown', (e) => trapTab(el, e));
+  return el;
+}
+// trim：把輸入框截到 12 個字（去掉控制字元）；竹簡上的預覽與字數跟著更新
+function zjSync(trim) {
+  const el = $('#zhiji'), inp = el && el.querySelector('#zj-in');
+  if (!inp) return;
+  if (trim) {
+    const v = inp.value, cut = C.cutText(v.replace(CTRL_RE, ''), C.ZHIJI_MAX);
+    if (cut !== v) { inp.value = cut; try { inp.setSelectionRange(cut.length, cut.length); } catch (e) { /* 略 */ } }
+  }
+  const val = C.cleanName(inp.value, C.ZHIJI_MAX);
+  el.querySelector('.zj-cnt').textContent = Array.from(val).length + '／' + C.ZHIJI_MAX;
+  const pv = el.querySelector('.zj-pv'), slip = el.querySelector('.zj-slip');
+  pv.textContent = val;
+  const h = Math.max(120, (slip.clientHeight || 240) - 56), len = Math.max(3, graphemes(val).length);
+  pv.style.fontSize = Math.round(Math.max(13, Math.min(34, h / len / 1.04))) + 'px';
+}
+function zhijiCard(r) {
+  stopFlow();
+  mode = 'zhiji';
+  hud();
+  IND.classList.remove('on');
+  const el = $('#zhiji') || zjBuild();
+  el.querySelector('.zj-q').textContent = plain(r.q || C.ZHIJI_Q);
+  const inp = el.querySelector('#zj-in');
+  inp.value = typeof S.v.zhiji === 'string' ? C.cleanName(S.v.zhiji, C.ZHIJI_MAX) : '';
+  zjComp = false;
+  el.classList.remove('hide');
+  zjVV();
+  zjSync(true);
+  guard(600);
+  // 滑鼠、鍵盤的玩家直接打字；觸控的先不叫出螢幕鍵盤（點輸入框才出來），免得卡片一出現就被鍵盤蓋住一半
+  if (lastPtr === 'touch') focusBox(el.querySelector('.zj'));
+  else { try { inp.focus({ preventScroll: true }); const n = inp.value.length; inp.setSelectionRange(n, n); } catch (e) { /* 略 */ } }
+}
+function zjDone(write) {
+  if (mode !== 'zhiji') return;
+  const el = $('#zhiji'), inp = el.querySelector('#zj-in');
+  const z = write ? C.cleanName(inp.value, C.ZHIJI_MAX) : '';
+  store.set(K_ZHIJI, C.zhijiNone(z) ? '' : z);
+  try { inp.blur(); } catch (e) { /* 略 */ }
+  el.classList.add('hide');
+  el.style.top = el.style.height = el.style.bottom = '';
+  mode = 'play';
+  proceed(z);
+}
+// 手機的螢幕鍵盤蓋住下半部時，卡片只擺在看得見的那一塊裡（visualViewport），按鈕才按得到；內容太高時可以捲動。
+// 看得見的高度只剩 300px 以下（橫拿手機又叫出鍵盤）：收起竹簡與說明（zj-low），只留問題、輸入框和兩顆按鈕；
+// 高度一變就重算竹簡預覽的字級，輸入框有焦點時把按鈕和輸入框捲進看得見的地方
+const VV = window.visualViewport || null;
+function zjVV() {
+  const el = $('#zhiji');
+  if (!el || el.classList.contains('hide')) return;
+  el.classList.toggle('zj-low', (VV ? VV.height : innerHeight) <= 300);
+  if (VV) {
+    const full = Math.abs(VV.height - innerHeight) < 2 && VV.offsetTop === 0;
+    el.style.top = full ? '' : VV.offsetTop + 'px';
+    el.style.height = full ? '' : VV.height + 'px';
+    el.style.bottom = full ? '' : 'auto';
+  }
+  zjSync(false);
+  const inp = el.querySelector('#zj-in');
+  if (document.activeElement === inp) {
+    try { el.querySelector('.zj .row').scrollIntoView({ block: 'nearest' }); inp.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 略 */ }
+  }
+}
+if (VV) { VV.addEventListener('resize', zjVV); VV.addEventListener('scroll', zjVV); } else window.addEventListener('resize', zjVV);
+
+// ---------- 太史公曰（@epitaph）----------
+// 計算值（design-b5.md §2.1）：結局都不算 trueall（終章自己的結局，@epitaph 之後才拿到）；deaths 是早夭結局走到的總次數；
+// wudian_met 照跨章的五巔紀錄（0–5）；loads／rewinds／skips 照 skx-stats
+function epiCtx() {
+  const ids = ENDKEYS.filter((k) => k !== 'trueall');
+  const kd = (k) => (ENDS[k].k === 'bad' ? 'bad' : ENDS[k].k === 'alt' ? 'alt' : 'true');
+  const got = ids.filter((k) => GOT[k]);
+  const cnt = (kind) => got.filter((k) => kd(k) === kind).length;
+  Object.keys(S.v).forEach((k) => metNote(k, S.v[k]));
+  const wids = [];
+  [typeof DATA1 === 'object' ? DATA1 : null, typeof DATA2 === 'object' ? DATA2 : null].forEach((D) => {
+    if (D && Array.isArray(D.wudian)) D.wudian.forEach((x) => { if (x && x.id && wids.indexOf(x.id) < 0) wids.push(x.id); });
+  });
+  const met = wids.length ? wids.filter((id) => MET[id]).length : Object.keys(MET).length;
+  return {
+    ends_got: got.length, ends_total: ids.length,
+    ends_true_got: cnt('true'), ends_alt_got: cnt('alt'), ends_bad_got: cnt('bad'),
+    deaths: ids.filter((k) => kd(k) === 'bad').reduce((a, k) => a + Math.max(0, Math.floor(C.num(ENDN[k]) || 0)), 0),
+    wudian_met: Math.max(0, Math.min(5, met)),
+    loads: STATS.loads, rewinds: STATS.rewinds, skips: STATS.skips
+  };
+}
+// 卡片：「太史公曰」與這一局的句子。放得下時排成一片片直書的竹簡（由右往左），「白話」鈕切換成附白話的橫排；
+// 放不下（橫拿的手機）時直接是附白話的橫排。按鈕：白話、存成圖片、繼續。顯示的文言句子也記進對話紀錄。
+// 卡片不會比畫面高：句子放不下時在卡片裡面捲動（下緣淡出＝下面還有），三顆按鈕一直在最下面看得到
+let EP = null;
+function epitaph(r) {
+  stopFlow();
+  mode = 'epi';
+  hud();
+  IND.classList.remove('on');
+  epimgClose();
+  EP = { lines: (r.lines || []).filter((l) => l && typeof l.t === 'string' && l.t), fallback: !!r.fallback, white: false, png: null, busy: false, view: '' };
+  logPush({ n: '太史公曰', h: EP.lines.map((l) => esc(plain(l.t))).join('<br>') });
+  const el = $('#epi') || epBuild();
+  el.classList.remove('hide');
+  epRender(true);
+  // 焦點放在可以捲動的內容上：方向鍵、PageDown 可以捲（空白鍵、Enter 照樣是繼續）
+  focusBox(el.querySelector('.ep-body'));
+  guard(700);
+  // 先在背景把圖畫好：按「存成圖片」時立刻就能分享（iOS 的分享必須在點擊的當下呼叫）。
+  // 等竹簡一片片出現的動畫演完、瀏覽器閒下來再畫，免得動畫卡頓
+  const ep = EP;
+  const pre = () => { if (EP === ep && mode === 'epi') epPNG().catch(() => { /* 按鈕時再畫一次 */ }); };
+  setTimeout(() => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(pre, { timeout: 1200 }) : pre()), 900 + 110 * EP.lines.length);
+}
+function epBuild() {
+  const el = document.createElement('div');
+  el.id = 'epi';
+  el.className = 'ov hide';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', '太史公曰');
+  el.innerHTML = '<div class="ep-in"><div class="ep-body"></div><div class="ep-row">' +
+    '<button type="button" class="btn" data-p="w" aria-pressed="false">白話</button>' +
+    '<button type="button" class="btn" data-p="png">存成圖片</button>' +
+    '<button type="button" class="btn main" data-p="go">繼續</button></div></div>';
+  document.body.appendChild(el);
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-p]');
+    if (!b || mode !== 'epi' || epimgOn()) return;
+    const p = b.dataset.p;
+    if (p === 'w') {
+      if (!EP) return;
+      EP.white = !EP.white;
+      epRender(false);
+      el.querySelector('.ep-body').scrollTop = 0;
+      epMore();
+      // 焦點留在看得見的按鈕上（白話鈕；它被藏起來時改到繼續）
+      const tb = el.querySelector('[data-p="w"]');
+      try { (tb.classList.contains('hide') ? el.querySelector('[data-p="go"]') : tb).focus({ preventScroll: true }); } catch (e) { /* 略 */ }
+    }
+    else if (p === 'png') epSave(b);
+    else if (p === 'go') epDone();
+  });
+  el.addEventListener('keydown', (e) => trapTab(el, e));
+  el.querySelector('.ep-body').addEventListener('scroll', epMore, { passive: true });
+  return el;
+}
+// 內容比卡片高、下面還有沒看到的：卡片下緣淡出（ep-more）
+function epMore() {
+  const el = $('#epi');
+  if (!el) return;
+  const b = el.querySelector('.ep-body');
+  el.querySelector('.ep-in').classList.toggle('ep-more', b.scrollHeight - b.scrollTop - b.clientHeight > 4);
+}
+// 直書放不放得下：每片竹簡寬約 1.6 字、間隔 0.32 字，高是最長一句的字數；字小於 17px 就改橫排
+function epFit() {
+  const L = EP.lines, n = L.length + 1;
+  const len = Math.max(4, ...L.map((l) => graphemes(plain(l.t)).length));
+  const H = innerHeight - 124, W = Math.min(innerWidth - 32, 1100);
+  const fs = Math.floor(Math.min(30, (H - 12) / (len * 1.04 + 2.2), W / (n * 1.6 + (n - 1) * 0.32)));
+  return { ok: fs >= 17, fs, len };
+}
+function epRender(anim) {
+  const el = $('#epi');
+  if (!el || !EP) return;
+  const fit = epFit(), L = EP.lines, vert = fit.ok && !EP.white;
+  EP.view = vert ? 'v' : 'l';
+  el.querySelector('.ep-body').innerHTML = vert
+    ? '<div class="ep-v k" style="--fs:' + fit.fs + 'px;--len:' + fit.len + '"><div class="ep-s ep-h" style="--i:0"><span>太史公曰</span></div>' +
+      L.map((l, i) => '<div class="ep-s" style="--i:' + (i + 1) + '"><span>' + esc(plain(l.t)) + '</span></div>').join('') + '</div>'
+    : '<div class="ep-l"><h2 class="k">太史公曰</h2><ol>' + L.map((l, i) => '<li style="--i:' + i + '"><p class="ep-t k">' + esc(plain(l.t)) + '</p>' +
+      (l.w ? '<p class="ep-w">' + esc(plain(l.w)) + '</p>' : '') + '</li>').join('') + '</ol></div>';
+  el.classList.toggle('ep-anim', !!anim && !skip && !reduced());
+  const tb = el.querySelector('[data-p="w"]');
+  const lost = document.activeElement === tb && !fit.ok;
+  tb.classList.toggle('hide', !fit.ok);
+  tb.setAttribute('aria-pressed', String(!!EP.white));
+  tb.title = EP.white ? '回到竹簡' : '看白話翻譯';
+  // 畫面變小、白話鈕藏起來時，焦點移到繼續
+  if (lost) { try { el.querySelector('[data-p="go"]').focus({ preventScroll: true }); } catch (e) { /* 略 */ } }
+  epMore();
+}
+let epRaf = 0;
+window.addEventListener('resize', () => {
+  if (mode !== 'epi' || epRaf) return;
+  epRaf = requestAnimationFrame(() => { epRaf = 0; if (mode === 'epi') epRender(false); });
+});
+function epDone() {
+  if (mode !== 'epi') return;
+  epimgClose();
+  $('#epi').classList.add('hide');
+  mode = 'play';
+  proceed();
+}
+const epimgOn = () => { const x = $('#epimg'); return !!x && !x.classList.contains('hide'); };
+function epimgClose() {
+  const x = $('#epimg');
+  if (!x || x.classList.contains('hide')) return;
+  x.classList.add('hide');
+  x.querySelector('img').removeAttribute('src');
+  const b = $('#epi [data-p="png"]');
+  if (b && mode === 'epi') { try { b.focus({ preventScroll: true }); } catch (e) { /* 略 */ } }
+}
+
+// ---------- 太史公曰存成圖片（design-b5.md §2.1「存成圖片」）----------
+// 1080×1440 直式：程式畫的竹簡底（不用任何圖檔）、由右往左的直書（「太史公曰」下面蓋「史記」「魔改」一對印）、知己（寫了的話）、名字與日期、頁尾「士為知己者死」與網址。
+// 下載不了的地方（iOS Safari、LINE 等 App 內的瀏覽器）改用系統分享；分享也不行就把圖放在畫面上，讓玩家長按儲存
+const EP_KAI = '"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",serif';
+const EP_SERIF = '"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif';
+const EP_URL = 'stevenhsiehsheng-ctrl.github.io/shi-wei-zhi-ji';
+const CN_D = '〇一二三四五六七八九';
+const cnNum = (n) => (n < 10 ? CN_D[n] : (n >= 20 ? CN_D[Math.floor(n / 10)] : '') + '十' + (n % 10 ? CN_D[n % 10] : ''));
+const cnDate = (d) => String(d.getFullYear()).split('').map((x) => CN_D[+x]).join('') + '年' + cnNum(d.getMonth() + 1) + '月' + cnNum(d.getDate()) + '日';
+// 直書時要轉 90° 的全形標點（括號、破折號、刪節號、波浪號）；半形的字母數字另外整段轉
+const V_ROT = '「」『』（）〈〉《》【】〔〕［］｛｝—…–～〜ー';
+// 檔名裡不能有的字（Windows 等系統）與控制字元
+const FN_BAD = new RegExp('[' + String.fromCharCode(92, 92) + '/:*?"<>|' + String.fromCharCode(0) + '-' + String.fromCharCode(31) + String.fromCharCode(127) + '-' + String.fromCharCode(159) + ']', 'g');
+function epFileName(name) {
+  let s = String(name == null ? '' : name).replace(FN_BAD, '_');
+  s = C.cleanName(s, 24).replace(/[. ]+$/, '').trim();
+  return '太史公曰-' + (s || '書童') + '.png';
+}
+// 等字型：先要這張圖用到的字（雲端字型照 unicode-range 分批載入），再等 document.fonts.ready；最多等 2.5 秒，到了就用現有的字型畫
+function epFonts(text) {
+  const F = document.fonts;
+  if (!F || typeof F.load !== 'function') return Promise.resolve();
+  const all = Promise.all([F.load('40px ' + EP_KAI, text), F.load('700 40px ' + EP_KAI, '太史公曰史記魔改'), F.load('22px ' + EP_SERIF, EP_URL)].map((p) => Promise.resolve(p).catch(() => null)))
+    .then(() => F.ready);
+  return Promise.race([all, new Promise((ok) => setTimeout(ok, 2500))]);
+}
+function rrect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+  g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+  g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+  g.closePath();
+}
+// 一片竹簡：兩側較深的竹黃、竹纖維、細紋、竹節、一兩塊舊漬
+function epSlip(g, x, y, w, h, rnd) {
+  const t = (rnd() - 0.5) * 20;
+  const c = (r, gg, b) => 'rgb(' + Math.round(r + t) + ',' + Math.round(gg + t) + ',' + Math.round(b + t * 0.6) + ')';
+  const lg = g.createLinearGradient(x, 0, x + w, 0);
+  lg.addColorStop(0, c(156, 122, 72)); lg.addColorStop(0.15, c(206, 180, 127)); lg.addColorStop(0.5, c(228, 207, 158));
+  lg.addColorStop(0.85, c(208, 182, 129)); lg.addColorStop(1, c(146, 113, 66));
+  g.save();
+  rrect(g, x, y, w, h, 7);
+  g.fillStyle = lg;
+  g.fill();
+  g.clip();
+  for (let i = 0; i < 16; i++) {
+    g.fillStyle = rnd() < 0.55 ? 'rgba(92,62,26,' + (0.03 + rnd() * 0.06).toFixed(3) + ')' : 'rgba(255,245,215,' + (0.03 + rnd() * 0.06).toFixed(3) + ')';
+    g.fillRect(x + 3 + rnd() * (w - 6), y, 0.7 + rnd() * 1.3, h);
+  }
+  for (let i = 0; i < 30; i++) { g.fillStyle = 'rgba(82,54,22,' + (0.03 + rnd() * 0.05).toFixed(3) + ')'; g.fillRect(x + rnd() * w, y + rnd() * h, 1, 18 + rnd() * 110); }
+  const nn = 1 + Math.floor(rnd() * 2);
+  for (let i = 0; i < nn; i++) {
+    const ny = y + h * (0.22 + rnd() * 0.56);
+    g.fillStyle = 'rgba(96,64,28,.15)'; g.fillRect(x, ny, w, 5);
+    g.fillStyle = 'rgba(255,240,205,.2)'; g.fillRect(x, ny + 5, w, 1.5);
+  }
+  for (let i = 0; i < 2; i++) {
+    if (rnd() < 0.45) continue;
+    const sx = x + rnd() * w, sy = y + rnd() * h, sr = 20 + rnd() * 60, rg = g.createRadialGradient(sx, sy, 0, sx, sy, sr);
+    rg.addColorStop(0, 'rgba(110,74,34,.12)'); rg.addColorStop(1, 'rgba(110,74,34,0)');
+    g.fillStyle = rg; g.fillRect(sx - sr, sy - sr, sr * 2, sr * 2);
+  }
+  g.fillStyle = 'rgba(58,36,14,.3)'; g.fillRect(x, y, 2, h); g.fillRect(x + w - 2, y, 2, h);
+  g.restore();
+}
+// 編繩：橫過每一片竹簡，簡與簡之間繞一圈
+function epCord(g, y, W, N, SW, ph) {
+  const wave = (yy) => { g.beginPath(); g.moveTo(0, yy); for (let x = 0; x <= W; x += 18) g.lineTo(x, yy + Math.sin(x / 41 + ph) * 1.4); g.stroke(); };
+  g.save();
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 8; wave(y + 3);
+  g.strokeStyle = '#4a321a'; g.lineWidth = 6; wave(y);
+  g.strokeStyle = 'rgba(222,190,130,.38)'; g.lineWidth = 1.5; wave(y - 1.6);
+  g.strokeStyle = '#2c1d0e'; g.lineWidth = 3;
+  for (let i = 1; i < N; i++) { const x = i * SW; g.beginPath(); g.moveTo(x - 5, y - 7); g.lineTo(x + 5, y + 7); g.stroke(); }
+  g.restore();
+}
+// 直書：一個字素一格；全形括號、破折號、刪節號轉 90°；半形字母連成一段轉 90°；一兩位數字直立；每格照字的墨跡置中（台灣的直排標點在格子正中）
+function vCells(g, s, fs) {
+  const cells = [];
+  let run = '';
+  const flush = () => {
+    if (!run) return;
+    const r = run;
+    run = '';
+    if (!r.trim()) cells.push({ k: 'sp', adv: fs * 0.5 });
+    else if (/^[0-9]{1,2}$/.test(r)) cells.push({ t: r, k: 'up', adv: fs * 1.06, nar: true });
+    else cells.push({ t: r, k: 'rot', adv: g.measureText(r).width + fs * 0.24 });
+  };
+  graphemes(s).forEach((c) => {
+    if (c.length === 1 && c.charCodeAt(0) < 0x1100) { run += c; return; }
+    flush();
+    if (/^\s+$/.test(c)) cells.push({ k: 'sp', adv: fs * 0.62 });
+    else cells.push({ t: c, k: V_ROT.indexOf(c) >= 0 ? 'rot' : 'up', adv: fs * 1.06 });
+  });
+  flush();
+  return cells;
+}
+function vText(g, s, cx, y0, y1, fs0, font, color) {
+  let fs = fs0;
+  g.font = font(fs);
+  let cells = vCells(g, s, fs);
+  const tot = cells.reduce((a, c) => a + c.adv, 0);
+  // 太長（例如很長的名字）就整行縮小，不會超出編繩
+  if (tot > y1 - y0) { fs = Math.max(12, Math.floor(fs0 * (y1 - y0) / tot)); g.font = font(fs); cells = vCells(g, s, fs); }
+  g.fillStyle = color;
+  g.textAlign = 'left';
+  g.textBaseline = 'alphabetic';
+  let y = y0;
+  cells.forEach((c) => {
+    if (c.k !== 'sp') {
+      g.save();
+      g.translate(cx, y + c.adv / 2);
+      if (c.k === 'rot') g.rotate(Math.PI / 2);
+      if (c.nar) g.font = font(Math.round(fs * (c.t.length > 1 ? 0.74 : 0.9)));
+      const m = g.measureText(c.t);
+      const bl = m.actualBoundingBoxLeft || 0, br = m.actualBoundingBoxRight || m.width;
+      const ba = m.actualBoundingBoxAscent || fs * 0.8, bd = m.actualBoundingBoxDescent || 0;
+      g.fillText(c.t, (bl - br) / 2, (ba - bd) / 2);
+      g.restore();
+    }
+    y += c.adv;
+  });
+  return y;
+}
+// 印：硃紅的「史記」，下面掛一顆小一點、略歪的橘紅「魔改」（照標題那一對：史記在上、魔改在下）。cy 是「史記」的中心
+function epSeal(g, cx, cy) {
+  const w = 56, h = 108;
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(-0.05);
+  g.fillStyle = '#b3261e'; rrect(g, -w / 2, -h / 2, w, h, 5); g.fill();
+  g.strokeStyle = 'rgba(248,238,214,.55)'; g.lineWidth = 2; rrect(g, -w / 2 + 5, -h / 2 + 5, w - 10, h - 10, 3); g.stroke();
+  g.fillStyle = '#f8eed6'; g.font = '700 34px ' + EP_KAI; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('史', 0, -h / 4 + 3); g.fillText('記', 0, h / 4 - 1);
+  g.restore();
+  const w2 = 40, h2 = 74;
+  g.save();
+  g.translate(cx + 3, cy + h / 2 + 20 + h2 / 2);
+  g.rotate(-0.12);
+  g.fillStyle = '#d84a24'; rrect(g, -w2 / 2, -h2 / 2, w2, h2, 3); g.fill();
+  g.strokeStyle = 'rgba(255,233,210,.55)'; g.lineWidth = 1.5; rrect(g, -w2 / 2 + 3, -h2 / 2 + 3, w2 - 6, h2 - 6, 2); g.stroke();
+  g.fillStyle = '#fff3e3'; g.font = '700 25px ' + EP_KAI; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('魔', 0, -h2 / 4 + 2); g.fillText('改', 0, h2 / 4 - 1);
+  g.restore();
+}
+// 字距加寬的一行橫排字（頁尾），傳回總寬
+function spaced(g, s, cx, y, sp) {
+  const cs = graphemes(s), ws = cs.map((c) => g.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (cs.length - 1);
+  let x = cx - tot / 2;
+  g.textAlign = 'left';
+  cs.forEach((c, i) => { g.fillText(c, x, y); x += ws[i] + sp; });
+  return tot;
+}
+function epDraw(o) {
+  const W = 1080, H = 1440, N = 15, SW = W / N, TOP = 44, BOT = 1300, TY0 = 168, TY1 = 1186;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const seed = Array.from(o.lines.join('') + o.name).reduce((a, ch) => (Math.imul(a, 31) + ch.codePointAt(0)) >>> 0, 7);
+  const rnd = C.mulberry32(seed);
+  // 漆黑的案几
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#1b1510'); bg.addColorStop(1, '#0c0907');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // 竹簡十五片，長短略有出入；兩道編繩
+  for (let i = 0; i < N; i++) epSlip(g, i * SW + 2, TOP + (rnd() - 0.5) * 10, SW - 4, BOT - TOP - 6 + (rnd() - 0.5) * 8, rnd);
+  epCord(g, TOP + 74, W, N, SW, rnd() * 6);
+  epCord(g, BOT - 74, W, N, SW, rnd() * 6);
+  const vg = g.createRadialGradient(W / 2, (TOP + BOT) / 2, 260, W / 2, (TOP + BOT) / 2, 920);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(24,14,4,.34)');
+  g.fillStyle = vg; g.fillRect(0, TOP - 12, W, BOT - TOP + 24);
+  // 版面：太史公曰、正文、空一片、知己、名字與日期；整組在竹簡上置中，從右邊讀起
+  const info = [];
+  if (o.zj) info.push({ t: '謹以此篇，獻給我的知己　' + o.zj, fs: 30, c: '#3a2614' });
+  info.push({ t: o.name + '　' + cnDate(o.date), fs: 28, c: '#4b3620' });
+  const used = 1 + o.lines.length + 1 + info.length;
+  let col = Math.min(N - 2, used - 1 + Math.floor((N - used) / 2));
+  const cx = (i) => i * SW + SW / 2;
+  const kai = (fs) => fs + 'px ' + EP_KAI, kaiB = (fs) => '700 ' + fs + 'px ' + EP_KAI;
+  const maxLen = Math.max(8, ...o.lines.map((t) => graphemes(t).length));
+  const lfs = Math.min(44, Math.floor((TY1 - TY0) / (maxLen * 1.06)));
+  g.save();
+  g.shadowColor = 'rgba(32,18,6,.35)';
+  g.shadowBlur = 1.4;
+  const hy = vText(g, '太史公曰', cx(col), TY0, TY1, 52, kaiB, '#8e2418');
+  g.restore();
+  epSeal(g, cx(col), hy + 82);
+  g.save();
+  g.shadowColor = 'rgba(32,18,6,.35)';
+  g.shadowBlur = 1.2;
+  o.lines.forEach((t) => { col--; vText(g, t, cx(col), TY0, TY1, lfs, kai, '#21160b'); });
+  col--;
+  info.forEach((x) => { col--; vText(g, x.t, cx(col), TY0 + 70, TY1, x.fs, kai, x.c); });
+  g.restore();
+  // 頁尾
+  g.fillStyle = '#ecdcb6';
+  g.font = '40px ' + EP_KAI;
+  g.textBaseline = 'alphabetic';
+  const tw = spaced(g, '士為知己者死', W / 2, 1374, 14);
+  g.fillStyle = 'rgba(201,164,92,.7)';
+  g.fillRect(W / 2 - tw / 2 - 150, 1360, 110, 1.5);
+  g.fillRect(W / 2 + tw / 2 + 40, 1360, 110, 1.5);
+  g.fillStyle = '#bfae8a';
+  g.font = '22px ' + EP_SERIF;
+  g.textAlign = 'center';
+  g.fillText(EP_URL, W / 2, 1416);
+  return cv;
+}
+// 畫好的圖（canvas 與 PNG blob）留在 EP.png，同一張卡片按幾次都不重畫
+function epPNG() {
+  if (!EP) EP = { lines: vm.epitaph(epiCtx()).lines, white: false, png: null, busy: false, view: '' }; // 測試時沒打開卡片也能畫
+  if (EP.png) return EP.png;
+  const ep = EP;
+  const lines = ep.lines.map((l) => plain(l.t));
+  const name = C.cleanName(S.name, 8) || '書童';
+  const zj = typeof S.v.zhiji === 'string' ? C.cleanName(S.v.zhiji, C.ZHIJI_MAX) : '';
+  const date = new Date();
+  const text = lines.join('') + name + zj + '太史公曰謹以此篇，獻給我的知己　士為知己者死年月日〇一二三四五六七八九十';
+  const p = epFonts(text).then(() => {
+    const cv = epDraw({ lines, name, zj, date });
+    return new Promise((ok, no) => {
+      const done = (b) => (b ? ok({ cv, blob: b }) : no(new Error('toBlob 沒有傳回圖片')));
+      try {
+        if (typeof cv.toBlob === 'function') cv.toBlob(done, 'image/png');
+        else {
+          const u = cv.toDataURL('image/png'), bin = atob(u.split(',')[1]), a = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+          done(new Blob([a], { type: 'image/png' }));
+        }
+      } catch (e) { no(e); }
+    });
+  });
+  ep.png = p;
+  p.catch(() => { if (ep.png === p) ep.png = null; }); // 失敗了下次重畫
+  return p;
+}
+// 走哪一條路：測試可以用 __game.test.savePath 強制；iOS 與 App 內的瀏覽器下載不了，改用分享（沒有分享就放在畫面上）
+function epPath() {
+  const o = TEST.savePath;
+  if (o === 'download' || o === 'share' || o === 'overlay') return o;
+  const ua = navigator.userAgent || '';
+  const iOS = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const inApp = /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|KAKAOTALK|; wv\)/i.test(ua);
+  if (iOS || inApp) return typeof navigator.share === 'function' ? 'share' : 'overlay';
+  return 'download';
+}
+function epDownload(blob, fname) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url;
+  a.download = fname;
+  a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function epShow(cv) {
+  let el = $('#epimg');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'epimg';
+    el.className = 'ov hide';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', '太史公曰的圖片');
+    el.innerHTML = '<div class="ei"><img alt=""><p class="k">長按圖片即可儲存</p><small>用電腦看的話：在圖片上按右鍵，選「另存圖片」。</small>' +
+      '<button type="button" class="btn main" data-i="x">關閉</button></div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-i="x"]')) epimgClose(); });
+    el.addEventListener('keydown', (e) => trapTab(el, e));
+  }
+  const img = el.querySelector('img');
+  img.src = cv.toDataURL('image/png');
+  img.alt = '太史公曰：' + (EP ? EP.lines.map((l) => plain(l.t)).join('') : '');
+  el.classList.remove('hide');
+  try { el.querySelector('[data-i="x"]').focus({ preventScroll: true }); } catch (e) { /* 略 */ }
+}
+function epSave(btn) {
+  if (!EP || EP.busy) return;
+  const ep = EP, way = epPath(), fname = epFileName(S.name), label = btn.textContent;
+  ep.busy = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = '正在畫…';
+  epPNG().then(({ cv, blob }) => {
+    const note = (how) => { TEST.lastSave = { path: how, name: fname, size: blob.size, w: cv.width, h: cv.height, t: Date.now() }; };
+    // 圖還沒畫好玩家就按了「繼續」：下載照樣存，分享與放大圖不再跳出來蓋住後面的劇情
+    if (way !== 'download' && (EP !== ep || mode !== 'epi')) { note('dropped'); return undefined; }
+    if (way === 'share') {
+      let file = null;
+      try { file = new File([blob], fname, { type: 'image/png' }); } catch (e) { file = null; }
+      const can = !!file && typeof navigator.share === 'function' && (typeof navigator.canShare !== 'function' || navigator.canShare({ files: [file] }));
+      if (can) {
+        return navigator.share({ files: [file], title: '太史公曰' }).then(() => note('share'), (e) => {
+          if (e && e.name === 'AbortError') { note('share-cancel'); return; } // 玩家自己取消
+          epShow(cv); note('overlay');
+        });
+      }
+      epShow(cv); note('overlay');
+      return undefined;
+    }
+    if (way === 'overlay') { epShow(cv); note('overlay'); return undefined; }
+    epDownload(blob, fname);
+    note('download');
+    toast('已存成圖片：' + fname);
+    return undefined;
+  }).catch((e) => {
+    console.warn('[太史公曰] 圖片畫不出來：', (e && e.message) || e);
+    toast('圖片畫不出來，可以直接截圖保存');
+  }).then(() => { ep.busy = false; btn.removeAttribute('aria-busy'); btn.textContent = label; });
 }
 
 // ---------- 存讀檔 ----------
@@ -20384,6 +21730,11 @@ function closeAll() {
   ['#choice', '#card', '#credit', '#scr', '#pop', '#name-dlg', '#dice', '#hub', '#plan'].forEach((s) => $(s).classList.add('hide'));
   const g = $('#mg'); g.classList.add('hide'); g.innerHTML = '';
   clearInterval(diceT); clearTimeout(diceW); clearTimeout(cardT);
+  // 第五批：名字歸還、知己、太史公曰（與它的圖片）都是動態建立的，存在才收
+  rvClear(); clearTimeout(muT);
+  ['#reveal', '#zhiji', '#epi', '#epimg'].forEach((s) => { const x = $(s); if (x) x.classList.add('hide'); });
+  const zx = $('#zhiji');
+  if (zx) zx.style.top = zx.style.height = zx.style.bottom = '';
 }
 function begin() {
   opAbort();
@@ -20526,7 +21877,7 @@ const SCREENS = {
       const b = e.target.closest('.slot'); if (!b) return;
       const d = store.get(K.slot + b.dataset.n, null);
       if (!d) { toast('這一格是空的'); return; }
-      audioOn(); restoreSnap(d.s); MT.back = 0; meta('load');
+      audioOn(); restoreSnap(d.s); MT.back = 0; meta('load'); statBump('loads');
     }));
   },
   chap() {
@@ -20560,8 +21911,14 @@ const SCREENS = {
   gloss() {
     screen('詞語注釋', '<div class="gl">' + vm.P.GL.map((g) => '<div><b class="k">' + esc(g[0]) + '</b><span>' + esc(g[1]) + '</span></div>').join('') + '</div>');
   },
+  // 紀錄存的是真名（w），打開時才照「現在的」@alias 換名字：他被抹去名字的時候，之前的台詞也一起變成「？？？」，
+  // 名字歸還之後全部還原（design-b5.md §2.1，刻意如此）。n 是固定的標題（例如「太史公曰」）
   log() {
-    screen('對話紀錄', '<div class="log k">' + (LOG.length ? LOG.map((l) => '<div>' + (l.n ? '<b>' + esc(l.n) + '</b>' : '') + l.h + '</div>').join('') : '<div>還沒有對話。</div>') + '</div>', (bd) => { bd.scrollTop = bd.scrollHeight; });
+    const row = (l) => {
+      const nm = l.w ? spk(l.w) : l.n || '';
+      return '<div>' + (nm ? '<b' + (l.w && anonOf(l.w) ? ' class="anon"' : '') + '>' + esc(nm) + '</b>' : '') + l.h + '</div>';
+    };
+    screen('對話紀錄', '<div class="log k">' + (LOG.length ? LOG.map(row).join('') : '<div>還沒有對話。</div>') + '</div>', (bd) => { bd.scrollTop = bd.scrollHeight; });
   },
   stat() {
     screen('狀態', statusHTML() + '<div class="qk"><button class="btn" type="button" data-q="music"></button><button class="btn" type="button" data-q="set">設定</button></div>', (bd) => {
@@ -20600,7 +21957,8 @@ const SCREENS = {
         '每次開啟遊戲時，先播約 40 秒的開場動畫' + (opFromTitle ? '' : '；回到標題畫面後，可以在這裡重看')) : '') +
       '</section><section><h3 class="k">你的名字</h3><label class="snm" for="s-nm">太史公會這樣稱呼你（可以留空）' +
       '<input id="s-nm" type="text" maxlength="8" value="' + esc(SET.name) + '" placeholder="書童" autocomplete="off"></label></section>' +
-      '<section><h3 class="k">紀錄</h3><div><button class="btn" id="s-reset" type="button">清除所有存檔與結局紀錄</button></div></section>' +
+      '<section><h3 class="k">紀錄</h3><div><button class="btn" id="s-reset" type="button">清除所有存檔與結局紀錄</button></div>' +
+      '<p class="sn">寫下的知己名字、讀檔與回頭的次數也會一起清除。</p></section>' +
       '<section><h3 class="k">關於本作</h3><div><button class="btn" id="s-about" type="button">關於本作與出處</button></div></section></div>', (bd) => {
       bd.querySelectorAll('.tg').forEach(tgSync);
       const sop = bd.querySelector('#s-op');
@@ -20630,7 +21988,8 @@ const SCREENS = {
         else if (t.id === 's-bv') SET.bv = t.value / 100;
         else if (t.id === 's-sv') SET.sv = t.value / 100;
         else if (t.id === 's-av') SET.av = t.value / 100;
-        else if (t.id === 's-nm') { SET.name = t.value.trim(); vm.setName(SET.name); }
+        // 名字照 C.cleanName 清理後才存（打字中不改輸入框裡的字）
+        else if (t.id === 's-nm') { SET.name = C.cleanName(t.value, 8); vm.setName(SET.name); }
         else return;
         if (/^s-[bsa]v$/.test(t.id)) applyAudio();
         saveSet();
@@ -20639,8 +21998,10 @@ const SCREENS = {
       let armed = false;
       $('#s-reset').addEventListener('click', (e) => {
         if (!armed) { armed = true; e.target.textContent = '再按一次確定清除'; return; }
-        [K.ends, K.read, K.auto, K.chap, K.slot + 1, K.slot + 2, K.slot + 3, K_ENDN, K_MET].forEach((k) => store.del(k));
+        // skx-ver 不清：它記的是這台瀏覽器的紀錄格式（見檔頭 readMigrate），清掉的 skx2-read 之後照新格式寫
+        [K.ends, K.read, K.auto, K.chap, K.slot + 1, K.slot + 2, K.slot + 3, K_ENDN, K_MET, K_STATS, K_ZHIJI].forEach((k) => store.del(k));
         [GOT, ENDN, READ, MET].forEach((o) => Object.keys(o).forEach((k) => delete o[k]));
+        Object.keys(STATS).forEach((k) => { STATS[k] = 0; });
         e.target.textContent = '已清除'; refreshTitle();
       });
     });
@@ -20687,7 +22048,7 @@ function askName() {
   setTimeout(() => inp.focus(), 50);
 }
 function nameOK() {
-  SET.name = $('#name-in').value.trim();
+  SET.name = C.cleanName($('#name-in').value, 8);
   vm.setName(SET.name);
   store.set('skx-set', SET);
   $('#name-dlg').classList.add('hide');
@@ -20844,7 +22205,7 @@ $('#title').addEventListener('click', (e) => {
   const b = e.target.closest('[data-t]'); if (!b) return;
   const t = b.dataset.t;
   if (t === 'new') askName();
-  else if (t === 'continue') { const a = store.get(K.auto, null); if (a) { restoreSnap(a.s); MT.back = 0; meta('load'); } }
+  else if (t === 'continue') { const a = store.get(K.auto, null); if (a) { restoreSnap(a.s); MT.back = 0; meta('load'); statBump('loads'); } }
   else if (SCREENS[t]) SCREENS[t]();
 });
 $('#name-ok').addEventListener('click', nameOK);
@@ -20913,18 +22274,33 @@ document.addEventListener('keydown', (e) => {
   const field = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!(tg && tg.isContentEditable);
   const inText = field && !(tag === 'INPUT' && /^(range|checkbox|radio|button|submit|reset|color)$/i.test(tg.type || ''));
   const k = e.key;
+  // 按著 Ctrl 時按了別的鍵（Ctrl+C、Ctrl+Tab…）：這次按住 Ctrl 不快進、不算快進次數
+  if (k !== 'Control' && ctrlSt) ctrlCancel();
   if ((k === 'm' || k === 'M') && !inText && !e.ctrlKey && !e.metaKey && !e.altKey) { if (!e.repeat) toggleMusic(); return; }
   if (field) return;
   if (roamH) { if (k === 'Escape' && mode === 'screen') { e.stopPropagation(); closeScreen(); } return; }
   if (k === 'Escape') {
     if (!$('#pop').classList.contains('hide')) $('#pop').classList.add('hide');
+    else if (epimgOn()) epimgClose();
+    else if (mode === 'zhiji') zjDone(false);
     else if (mode === 'screen') closeScreen();
     else if (mode === 'name') { $('#name-dlg').classList.add('hide'); mode = 'title'; }
     else if (mode === 'play' && BOX.classList.contains('off')) BOX.classList.remove('off');
     return;
   }
   if (mode === 'game' || mode === 'title' || mode === 'screen' || mode === 'name' || mode === 'credit') return;
+  if (k === 'Control') { ctrlDown(); return; }
   if ((k === ' ' || k === 'Enter') && performance.now() < guardUntil) { e.preventDefault(); return; }
+  // 第五批：名字歸還（空白鍵／Enter 立刻結束）、知己（Enter 寫上去，Esc 先不寫）、太史公曰（空白鍵／Enter 繼續）。
+  // 焦點在按鈕上時讓按鈕自己處理（Enter、空白鍵就是按那顆鈕）
+  const onBtn = !!(tg && tg.closest && tg.closest('button'));
+  if (mode === 'reveal') { if ((k === ' ' || k === 'Enter') && !e.repeat) { e.preventDefault(); revealSkip(); } return; }
+  if (mode === 'zhiji') { if (k === 'Enter' && !onBtn) { e.preventDefault(); if (!e.repeat) zjDone(true); } return; }
+  if (mode === 'epi') {
+    if (epimgOn()) return;
+    if ((k === ' ' || k === 'Enter') && !onBtn) { e.preventDefault(); if (!e.repeat) epDone(); }
+    return;
+  }
   if ((k === 'i' || k === 'I') && ['play', 'choice', 'hub', 'plan'].indexOf(mode) >= 0) { stopFlow(); SCREENS.stat(); return; }
   if (mode === 'card') {
     if (k === ' ' || k === 'Enter') { e.preventDefault(); const m = $('#card .btn.main'); if (m) m.click(); else if ($('#card').go) $('#card').go(); }
@@ -20962,11 +22338,41 @@ document.addEventListener('keydown', (e) => {
   else if (k === 's' || k === 'S') setSkip(!skip);
   else if (k === 'l' || k === 'L') { stopFlow(); SCREENS.log(); }
   else if (k === 'h' || k === 'H') BOX.classList.toggle('off');
-  else if (k === 'Control' && !ctrl) { ctrl = true; setSkip(true); }
 });
-document.addEventListener('keyup', (e) => { if (e.key === 'Control' && ctrl) { ctrl = false; setSkip(false); } });
-window.addEventListener('blur', () => { if (ctrl) { ctrl = false; setSkip(false); } });
+document.addEventListener('keyup', (e) => { if (e.key === 'Control') ctrlUp(); });
+window.addEventListener('blur', ctrlUp);
+// Ctrl＋滾輪是縮放畫面，不是快進
+window.addEventListener('wheel', (e) => { if (e.ctrlKey && ctrlSt) ctrlCancel(); }, { passive: true });
 
+// 給自動測試用（不影響遊戲）
+// test：給最後的測試員用：opening(gate)、stamp(from, to)、meta(kind)；opState、opWatch、toasts 給自動測試
+const TEST = {
+  opening: (gate) => opPlay(!!gate),
+  opState: () => ({ playing: !!OP.h, st: OP.st, cls: $('#title').className, root: $('#cine').childElementCount }),
+  opWatch: (on) => { OP.watch = on !== false; return OP.watch; },
+  // 突破大印：stamp(1, 2) →「二流武者 → 一流武者」；stamp(3, 4) → 金色「晉升宗師」；傳回大印上的字
+  stamp: (from, to) => { const f = from == null ? 0 : C.num(from); stampUp(f, to == null ? f + 1 : C.num(to)); return $('#stamp') ? $('#stamp').textContent : ''; },
+  // 太史公插話：meta('load'|'back'|'skip'|'end2'|'end3'|'set'|'music')，傳回說出的那一句；strict 為 true 時照正式規則（可能不說）
+  meta: (kind, strict) => meta(kind || 'skip', !strict),
+  toasts: () => ({ queue: TQ.map((it) => (it.label ? it.label + '｜' : '') + (it.sum ? '摘要' : it.v ? it.n + ' ' + sgn(it.d) : it.text)), live: tLive().map((e) => e.el.textContent), y: tLive().map((e) => e.y) }),
+  // 第五批（design-b5.md §2）
+  // savePath：強制「存成圖片」走哪一條路（'download'｜'share'｜'overlay'；空字串＝照裝置自動判斷）
+  savePath: '',
+  // revealHold：名字歸還的動畫演完也不自動往下走（截圖用；點一下或空白鍵照樣結束）
+  revealHold: false,
+  // 最近一次「存成圖片」：{ path, name, size, w, h, t }
+  lastSave: null,
+  // 太史公曰的圖片（PNG 的 data URL）；epiFile：檔名
+  epiPNG: () => epPNG().then((x) => x.cv.toDataURL('image/png')),
+  epiFile: () => epFileName(S.name),
+  epiView: () => (EP ? { view: EP.view, white: !!EP.white, lines: EP.lines.length } : null),
+  epiCtx: () => epiCtx(),
+  stats: () => Object.assign({}, STATS),
+  // 對話紀錄（照現在的 @alias 顯示名字）：「名字｜文字」
+  log: () => LOG.map((l) => { const d = document.createElement('div'); d.innerHTML = l.h; return (l.w ? spk(l.w) : l.n || '') + '｜' + d.textContent; })
+};
+window.__game = { vm, get mode() { return mode; }, get cur() { return cur; }, get roam() { return roamH; }, get alias() { return Object.assign({}, S.alias); }, get mute() { return S.mute; }, SET, startAt, restoreSnap, test: TEST };
+// 第五批：TEST 要在啟動之前就宣告好（熱重載回到名字歸還、太史公曰時會用到 TEST）
 // ---------- 啟動（支援重新載入時保留進度）----------
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
   window.claude.hot.snapshot(() => ({ s: mode === 'title' || mode === 'name' || mode === 'credit' ? null : vm.snap() }));
@@ -20983,19 +22389,6 @@ const boot = (data) => {
 };
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot);
 else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
-// 給自動測試用（不影響遊戲）
-// test：給最後的測試員用：opening(gate)、stamp(from, to)、meta(kind)；opState、opWatch、toasts 給自動測試
-const TEST = {
-  opening: (gate) => opPlay(!!gate),
-  opState: () => ({ playing: !!OP.h, st: OP.st, cls: $('#title').className, root: $('#cine').childElementCount }),
-  opWatch: (on) => { OP.watch = on !== false; return OP.watch; },
-  // 突破大印：stamp(1, 2) →「二流武者 → 一流武者」；stamp(3, 4) → 金色「晉升宗師」；傳回大印上的字
-  stamp: (from, to) => { const f = from == null ? 0 : C.num(from); stampUp(f, to == null ? f + 1 : C.num(to)); return $('#stamp') ? $('#stamp').textContent : ''; },
-  // 太史公插話：meta('load'|'back'|'skip'|'end2'|'end3'|'set'|'music')，傳回說出的那一句；strict 為 true 時照正式規則（可能不說）
-  meta: (kind, strict) => meta(kind || 'skip', !strict),
-  toasts: () => ({ queue: TQ.map((it) => (it.label ? it.label + '｜' : '') + (it.sum ? '摘要' : it.v ? it.n + ' ' + sgn(it.d) : it.text)), live: tLive().map((e) => e.el.textContent), y: tLive().map((e) => e.y) })
-};
-window.__game = { vm, get mode() { return mode; }, get cur() { return cur; }, get roam() { return roamH; }, SET, startAt, restoreSnap, test: TEST };
 }
 
 </script>
