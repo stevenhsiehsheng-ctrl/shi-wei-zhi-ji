@@ -107,7 +107,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .slots{display:grid;gap:10px}
 .slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;width:100%;min-height:64px;padding:10px 14px;text-align:left;background:rgba(236,220,182,.05);border:1px solid rgba(201,164,92,.35);border-radius:4px}
 .slot:hover{border-color:var(--cin2)}
-.slot b{grid-row:span 2;font-size:22px;color:var(--gold);font-weight:400}
+.slot b{grid-row:span 2;min-width:2.1em;text-align:center;font-size:22px;color:var(--gold);font-weight:400}
+.slot.auto b{min-width:3.1em;font-size:15px;letter-spacing:.1em}
+.sl .count{margin:0}
 .slot span{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .chap{min-height:110px;padding:16px;text-align:left;background:rgba(236,220,182,.05);border:1px solid rgba(201,164,92,.35);border-radius:4px;display:grid;align-content:start;gap:4px}
@@ -19880,7 +19882,7 @@ const CHAPS = [
 const SEC = ['序章', '第一章　豫讓', '第二章　聶政', '終章　太史公曰'];
 const TS = [10, 16, 22, 30, 40, 52, 66, 85, 120, 9999];
 const AS = [140, 115, 95, 80, 68, 58, 48, 40, 32, 24];
-const K = { ends: 'skx2-ends', read: 'skx2-read', auto: 'skx2-auto', chap: 'skx2-chap', slot: 'skx2-slot-' };
+const K = { ends: 'skx2-ends', read: 'skx2-read', auto: 'skx2-auto', autos: 'skx2-autos', chap: 'skx2-chap', slot: 'skx2-slot-' };
 
 // 設定：全部存在 skx-set；舊版存下的設定照樣讀得進來，缺的或格式不對的項目用預設值
 const SET_DEF = { ts: 5, as: 5, music: true, amb: true, sfx: true, bv: 0.5, sv: 0.8, av: 0.6, roam: 'free', zoom: 'far', depth: true, shake: true, big: false, op: true, name: '' };
@@ -20586,7 +20588,23 @@ function bar() {
 }
 
 // ---------- 抉擇 ----------
-function autosave(ex) { store.set(K.auto, { s: vm.snap(), t: Date.now(), ex: plain(ex).slice(0, 40), sec: S.chap }); }
+// 自動存檔：抉擇、城中沙盤、計畫出現時記一次。skx2-auto 是最新的那一個（標題的「繼續上次」）；
+// skx2-autos 留最近 AUTO_N 個，給讀檔畫面的「自動存檔」用：最新的在最前面，同一個位置只留最新的（一再回到同一張沙盤、讀檔後又到同一個抉擇）
+const AUTO_N = 5;
+function autosList() {
+  const ok = (x) => !!(x && typeof x === 'object' && x.s && typeof x.s === 'object');
+  const L = store.get(K.autos, []).filter(ok);
+  if (!L.length) { const a = store.get(K.auto, null); if (ok(a)) L.push(a); } // 這一版以前只記了「繼續上次」那一個
+  return L.slice(0, AUTO_N);
+}
+// 「同一個位置」要連存檔格式（sv）一起比：劇本改版後，舊格式存檔的位置編號和新的不是同一套，讀的時候才由 migrateSnap 換算
+const samePlace = (a, b) => a.pos === b.pos && (a.sv || 0) === (b.sv || 0);
+function autosave(ex) {
+  const e = { s: vm.snap(), t: Date.now(), ex: plain(ex).slice(0, 40), sec: S.chap };
+  const L = autosList().filter((x) => !samePlace(x.s, e.s));
+  store.set(K.auto, e);
+  store.set(K.autos, [e].concat(L).slice(0, AUTO_N));
+}
 function choice(r) {
   stopFlow();
   mode = 'choice'; hud();
@@ -21769,12 +21787,20 @@ function startAt(label) {
   next();
 }
 function lineText() { return cur ? plain(cur.text || cur.q || cur.title || '') : ''; }
+// 一格存檔：左邊是格子的標記（手動存檔的編號、自動存檔的「自動」），右邊兩行是章節與時間、那一句的開頭
+function slotBtn(attr, cls, mark, d) {
+  return '<button class="slot' + cls + '" ' + attr + '><b>' + mark + '</b>' + (d ? '<span>' + esc(SEC[d.sec] || '') + '　' +
+    esc(new Date(d.t).toLocaleString('zh-TW', { hour12: false })) + '</span><span>' + esc(d.ex) + '</span>' : '<span>空白</span><span>　</span>') + '</button>';
+}
 function slotsHTML() {
-  return '<div class="slots">' + [1, 2, 3].map((n) => {
-    const d = store.get(K.slot + n, null);
-    return '<button class="slot" data-n="' + n + '"><b>' + n + '</b>' + (d ? '<span>' + esc(SEC[d.sec] || '') + '　' +
-      esc(new Date(d.t).toLocaleString('zh-TW', { hour12: false })) + '</span><span>' + esc(d.ex) + '</span>' : '<span>空白</span><span>　</span>') + '</button>';
-  }).join('') + '</div>';
+  return '<div class="slots">' + [1, 2, 3].map((n) => slotBtn('data-n="' + n + '"', '', n, store.get(K.slot + n, null))).join('') + '</div>';
+}
+// 讀檔畫面：上面是自動存檔（最新的在最上面），下面是手動存的三格。存檔畫面只有手動的三格，自動存檔不會被蓋掉
+function loadHTML() {
+  const L = autosList();
+  return '<div class="st sl"><section><h3 class="k">自動存檔</h3><p class="count">每到抉擇，遊戲會自動記下來，留最近 ' + AUTO_N + ' 個，最新的在最上面。</p>' +
+    (L.length ? '<div class="slots">' + L.map((d, i) => slotBtn('data-a="' + i + '"', ' auto', '自動', d)).join('') + '</div>' : '<p class="count">還沒有自動存檔。遇到第一個抉擇時就會有了。</p>') +
+    '</section><section><h3 class="k">手動存檔</h3>' + slotsHTML() + '</section></div>';
 }
 
 // ---------- 選單畫面 ----------
@@ -21873,9 +21899,9 @@ const SCREENS = {
     }));
   },
   load() {
-    screen('讀檔', slotsHTML(), (bd) => bd.addEventListener('click', (e) => {
+    screen('讀檔', loadHTML(), (bd) => bd.addEventListener('click', (e) => {
       const b = e.target.closest('.slot'); if (!b) return;
-      const d = store.get(K.slot + b.dataset.n, null);
+      const d = b.dataset.a != null ? autosList()[+b.dataset.a] : store.get(K.slot + b.dataset.n, null);
       if (!d) { toast('這一格是空的'); return; }
       audioOn(); restoreSnap(d.s); MT.back = 0; meta('load'); statBump('loads');
     }));
@@ -21999,7 +22025,7 @@ const SCREENS = {
       $('#s-reset').addEventListener('click', (e) => {
         if (!armed) { armed = true; e.target.textContent = '再按一次確定清除'; return; }
         // skx-ver 不清：它記的是這台瀏覽器的紀錄格式（見檔頭 readMigrate），清掉的 skx2-read 之後照新格式寫
-        [K.ends, K.read, K.auto, K.chap, K.slot + 1, K.slot + 2, K.slot + 3, K_ENDN, K_MET, K_STATS, K_ZHIJI].forEach((k) => store.del(k));
+        [K.ends, K.read, K.auto, K.autos, K.chap, K.slot + 1, K.slot + 2, K.slot + 3, K_ENDN, K_MET, K_STATS, K_ZHIJI].forEach((k) => store.del(k));
         [GOT, ENDN, READ, MET].forEach((o) => Object.keys(o).forEach((k) => delete o[k]));
         Object.keys(STATS).forEach((k) => { STATS[k] = 0; });
         e.target.textContent = '已清除'; refreshTitle();
